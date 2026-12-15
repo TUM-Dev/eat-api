@@ -97,8 +97,8 @@ def main():
         sys.exit("Canteen parser not found")
 
     menus = parser.parse(canteen)
-    if menus is None:
-        sys.exit("Error. Could not retrieve menu(s)")
+    if not menus:
+        sys.exit(f"Could not retrieve menus for {canteen.canteen_id}")
 
     # if date has been explicitly specified, try to parse it
     menu_date = None

@@ -47,8 +47,9 @@ class Canteen:
 
 
 def main():
-    if os.path.isdir("dist"):
-        os.chdir("dist")
+    directory = os.environ.get("OUT_DIR", "dist")
+    if os.path.isdir(directory):
+        os.chdir(directory)
 
         canteens = []
         print('Loading "all.json"')

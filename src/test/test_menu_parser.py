@@ -117,7 +117,7 @@ class TestStudentenwerkMenuParser:
         menus = self.__get_menus(Canteen.MENSA_GARCHING)
         weeks = Week.to_weeks(menus)
         for calendar_week in calendar_weeks:
-            generated_week = json_util.order_json_objects(weeks[calendar_week].to_json_obj())
+            generated_week = json_util.order_json_objects(weeks[2024, calendar_week].to_json_obj())
             assert generated_week == snapshot_json
 
 

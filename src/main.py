@@ -33,12 +33,8 @@ def get_menu_parsing_strategy(canteen: Canteen) -> Optional[menu_parser.MenuPars
     return None
 
 
-def jsonify(weeks: Dict[int, Week], directory: str, canteen: Canteen, combine_dishes: bool) -> None:
-    # iterate through weeks
-    for calendar_week, week in weeks.items():
-        # get year of calendar week
-        year = week.year
-
+def jsonify(weeks: Dict[tuple[int, int], Week], directory: str, canteen: Canteen, combine_dishes: bool) -> None:
+    for (year, calendar_week), week in weeks.items():
         # create dir: <year>/
         json_dir = f"{directory}/{year}"
         if not os.path.exists(json_dir):
@@ -68,7 +64,7 @@ def jsonify(weeks: Dict[int, Week], directory: str, canteen: Canteen, combine_di
         {
             "version": JSON_VERSION,
             "canteen_id": canteen.canteen_id,
-            "weeks": [weeks[calendar_week].to_json_obj() for calendar_week in weeks],
+            "weeks": [week.to_json_obj() for week in weeks.values()],
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -127,10 +123,9 @@ def main():
         menu = menus[menu_date]
         print(menu)
     # print weeks otherwise
-    elif menus is not None:
-        weeks = Week.to_weeks(menus)
-        for calendar_week in weeks:
-            print(weeks[calendar_week])
+    else:
+        for week in Week.to_weeks(menus).values():
+            print(week)
 
 
 if __name__ == "__main__":

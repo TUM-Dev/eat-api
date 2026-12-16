@@ -10,7 +10,7 @@ dependencies = [
     "lxml~=6.0",
     "pyopenmensa~=0.95",
     "requests~=2.33",
-    "deepl~=1.28",
+    "deepl>=1.28,<3.0",
 ]
 
 [dependency-groups]

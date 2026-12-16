@@ -131,9 +131,9 @@ class TestPricePrecision:
         day = date(2023, 5, 22)
         dish = Dish("Testgericht", Prices(Price(540)), set(), "Tagesgericht")
 
-        openmensa.addDishToCanteen(dish, day, canteen)
-        meal = canteen._days[day]["Speiseplan"][0]
-        assert meal[2] == {"other": 540}
+        openmensa.add_dish_to_canteen(dish, day, canteen)
+        meal = canteen._days[day]["Tagesgericht"][0]
+        assert meal[2] == {"student": 540, "employee": 540, "other": 540}
 
 
 class TestStudentenwerkPizzaPrices:

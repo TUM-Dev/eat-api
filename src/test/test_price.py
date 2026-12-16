@@ -2,11 +2,12 @@ import json
 from datetime import date
 
 import pytest
+from lxml import html  # nosec: https://github.com/TUM-Dev/eat-api/issues/19
 from pyopenmensa.feed import LazyBuilder
 
 import openmensa
-from entities import Dish, Price, Prices
-from menu_parser import FMIBistroMenuParser
+from entities import Canteen, Dish, Price, Prices
+from menu_parser import FMIBistroMenuParser, StudentenwerkMenuParser
 from utils import file_util
 
 
@@ -102,3 +103,44 @@ class TestPricePrecision:
         openmensa.addDishToCanteen(dish, day, canteen)
         meal = canteen._days[day]["Speiseplan"][0]
         assert meal[2] == {"other": 540}
+
+
+class TestStudentenwerkPizzaPrices:
+    @pytest.mark.parametrize("canteen", [Canteen.MENSA_WEIHENSTEPHAN, Canteen.MENSA_LOTHSTR])
+    @pytest.mark.parametrize(
+        ("dish_type", "meatless", "expected_prices"),
+        [
+            ("Pizza Veggie", "1", Prices(Price(4.50), Price(5.00), Price(6.00))),
+            ("Pizza Wurst", "0", Prices(Price(5.00), Price(5.50), Price(6.50))),
+            ("Pizza", "1", Prices(Price(4.50), Price(5.00), Price(6.00))),
+            ("Pizza", "0", Prices(Price(5.00), Price(5.50), Price(6.50))),
+        ],
+    )
+    def test_weihenstephan_and_lothstr_pizza_prices(
+        self,
+        canteen: Canteen,
+        dish_type: str,
+        meatless: str,
+        expected_prices: Prices,
+    ) -> None:
+        page_html = html.fromstring(
+            f"""
+            <div class="c-schedule__item">
+              <div class="c-schedule__header"><strong>17.12.2026</strong></div>
+              <ul>
+                <li class="c-menu-dish-list__item"
+                    data-essen-zusatz=""
+                    data-essen-allergene="Gl,Mi"
+                    data-essen-typ=""
+                    data-essen-fleischlos="{meatless}">
+                  <span class="stwm-artname">{dish_type}</span>
+                  <p class="c-menu-dish__title">Test Pizza</p>
+                </li>
+              </ul>
+            </div>
+            """,
+        )
+        menu = StudentenwerkMenuParser().get_menu(page_html, canteen)
+        assert menu is not None
+        assert len(menu.dishes) == 1
+        assert menu.dishes[0].prices == expected_prices

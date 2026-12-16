@@ -14,7 +14,7 @@ from utils.file_util import load_json
 class Translator:
     def __init__(self, api_key, cache_file, source="DE", target="EN-US"):
         self.api_key = api_key
-        self.translator = deepl.Translator(api_key)
+        self.translator = deepl.DeepLClient(api_key)
         self.source = source
         self.target = target
         self.cache_file = cache_file

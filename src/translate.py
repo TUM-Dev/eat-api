@@ -121,10 +121,20 @@ def translate_file(input_path, output_path, translator):
 
 def translate_days(data, translator):
     # batch translation to reduce API calls
-    translator.prefetch({dish["name"] for day in data["days"] for dish in day["dishes"]})
+    texts = set()
     for day in data["days"]:
         for dish in day["dishes"]:
-            dish["name"] = translator.translate(dish["name"])
+            if dish.get("name"):
+                texts.add(dish["name"])
+            if dish.get("dish_type"):
+                texts.add(dish["dish_type"])
+    translator.prefetch(texts)
+    for day in data["days"]:
+        for dish in day["dishes"]:
+            if dish.get("name"):
+                dish["name"] = translator.translate(dish["name"])
+            if dish.get("dish_type"):
+                dish["dish_type"] = translator.translate(dish["dish_type"])
 
 
 if __name__ == "__main__":

@@ -84,7 +84,8 @@ def main():
     args = cli.parse_cli_args()
 
     if args.print_canteens:
-        sys.exit(enum_json_creator.enum_to_api_representation_dict(list(Canteen)))
+        print(enum_json_creator.enum_to_api_representation_dict(list(Canteen)))
+        return
     if args.canteen_ids:
         for c in list(Canteen):
             print(c.canteen_id)

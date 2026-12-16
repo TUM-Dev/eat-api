@@ -86,7 +86,7 @@ class StudentenwerkMenuParser(MenuParser):
         Canteen.STUCAFE_PASING,
     }
 
-    # Prices taken from: https://www.studierendenwerk-muenchen-oberbayern.de/mensa/mensa-preise/
+    # Prices taken from: https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/preise-und-bezahlung/
 
     # Base price for sausage, meat and fish. The price is the same for all meals except pizza
     # only the first values is used in the triplets which do not contain pizza.
@@ -178,7 +178,9 @@ class StudentenwerkMenuParser(MenuParser):
         "Beilage 2": Prices(Price(0.90), Price(1.25), Price(1.70)),
         "Beilage 3": Prices(Price(1.10), Price(1.45), Price(2.00)),
         "Beilage 4": Prices(Price(1.60), Price(1.80), Price(2.60)),
+        "Pizza Veggie": Prices(Price(4.50), Price(5.00), Price(6.00)),
         "Pizza - Veggie": Prices(Price(4.50), Price(5.00), Price(6.00)),
+        "Pizza Wurst": Prices(Price(5.00), Price(5.50), Price(6.50)),
         "Pizza - Wurst. Schinken. Fisch. Meeresfrüchte": Prices(Price(5.00), Price(5.50), Price(6.50)),
         "Salatbuffet": Prices(Price(0, 0.90, "100g"), Price(0, 1.15, "100g"), Price(0, 1.60, "100g")),
     }
@@ -208,6 +210,9 @@ class StudentenwerkMenuParser(MenuParser):
     @staticmethod
     def __get_price(canteen: Canteen, dish: Tuple[str, str, str, str, str], dish_name: str) -> Prices:
         if canteen in [Canteen.MENSA_WEIHENSTEPHAN, Canteen.MENSA_LOTHSTR]:
+            if dish[0] == "Pizza":
+                pizza_key = "Pizza Wurst" if dish[4] == "0" else "Pizza Veggie"
+                return StudentenwerkMenuParser.prices_mensa_weihenstephan_mensa_lothstrasse[pizza_key]
             return StudentenwerkMenuParser.prices_mensa_weihenstephan_mensa_lothstrasse.get(dish[0], Prices())
 
         if dish[0] == "Studitopf":  # Soup or Stew

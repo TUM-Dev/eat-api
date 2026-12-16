@@ -86,7 +86,7 @@ class TestStudentenwerkMenuParser:
         with tempfile.TemporaryDirectory() as temp_dir:
             # store output in the tempdir
             main.jsonify(weeks, temp_dir, canteen, True)
-            assert file_util.load_ordered_json(os.path.join(temp_dir, "combined", "combined.json")) == snapshot_json
+            assert file_util.load_ordered_json(os.path.join(temp_dir, "combined.json")) == snapshot_json
 
     def __get_menus(self, canteen: Canteen) -> Dict[date, Menu]:
         menus = {}
@@ -136,7 +136,7 @@ class TestFMIBistroParser:
         with tempfile.TemporaryDirectory() as temp_dir:
             # store output in the tempdir
             main.jsonify(weeks, temp_dir, Canteen.FMI_BISTRO, True)
-            generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined", "combined.json"))
+            generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined.json"))
             assert generated == snapshot_json
 
 
@@ -164,7 +164,7 @@ class TestMedizinerMensaParser:
                 # store output in the tempdir
                 main.jsonify(weeks, temp_dir, Canteen.MEDIZINER_MENSA, True)
                 # open the generated file
-                generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined", "combined.json"))
+                generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined.json"))
                 assert generated == snapshot_json
 
 

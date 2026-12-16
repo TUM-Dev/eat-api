@@ -11,7 +11,7 @@ from eat_api import main
 def test_failed_fetch_preserves_previous_output(monkeypatch, tmp_path, output):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys, "argv", ["main.py", "-p", "mensa-garching", *output])
-    combined = tmp_path / "dist/combined/combined.json"
+    combined = tmp_path / "dist/combined.json"
     combined.parent.mkdir(parents=True)
     combined.write_text("previous menu")
     with (

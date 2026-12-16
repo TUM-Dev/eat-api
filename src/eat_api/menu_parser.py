@@ -6,7 +6,7 @@ import re
 import tempfile
 import unicodedata
 from abc import ABC, abstractmethod
-from enum import Enum, auto
+from enum import Enum
 from subprocess import call  # noqa: S404 all the inputs is fully defined
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import unquote, urljoin
@@ -371,10 +371,10 @@ class FMIBistroMenuParser(MenuParser):
     canteens = {Canteen.FMI_BISTRO}
 
     class DishType(Enum):
-        SOUP = auto()
-        MEAT = auto()
-        VEGETARIAN = auto()
-        VEGAN = auto()
+        SOUP = "Suppe"
+        MEAT = "Fleisch"
+        VEGETARIAN = "Vegetarisch"
+        VEGAN = "Vegan"
 
     _label_subclasses: Dict[str, Set[Label]] = {
         "a": {Label.GLUTEN},
@@ -493,7 +493,7 @@ class FMIBistroMenuParser(MenuParser):
 
                     # merge title lines and replace subsequent whitespaces with single " "
                     dish_title = re.sub(r"\s+", " ", " ".join(dish_title_parts))
-                    dishes += [Dish(dish_title, dish_prices, labels, str(dish_type))]
+                    dishes += [Dish(dish_title, dish_prices, labels, dish_type.value)]
 
                     dish_title_parts = []
             if dishes:
@@ -907,9 +907,9 @@ class MensaBildungscampusHeilbronnParser(MenuParser):
             return Dish(
                 element["name"],
                 Prices(
-                    Price(0, Price.euros_to_cents(element["prices"]["students"]), "Portion"),
-                    Price(0, Price.euros_to_cents(element["prices"]["employees"]), "Portion"),
-                    Price(0, Price.euros_to_cents(element["prices"]["others"]), "Portion"),
+                    Price(Price.euros_to_cents(element["prices"]["students"])),
+                    Price(Price.euros_to_cents(element["prices"]["employees"])),
+                    Price(Price.euros_to_cents(element["prices"]["others"])),
                 ),
                 set(),
                 element["category"],

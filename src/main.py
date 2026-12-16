@@ -11,7 +11,7 @@ from entities import Canteen, Week
 from openmensa import openmensa
 from utils import util
 
-JSON_VERSION: str = "2.1"
+JSON_VERSION: str = "3.0"
 """
 The current version of the JSON output.
 Should be incremented as soon as the JSON output format changed in any way, shape or form.

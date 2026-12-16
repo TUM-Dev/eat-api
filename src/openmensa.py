@@ -26,7 +26,7 @@ def weeksToCanteenFeed(weeks):
 
 
 def addDishToCanteen(dish, date, canteen):
-    if isinstance(dish.prices.students.base_price, float):
+    if dish.prices.students is not None and dish.prices.students.base_price is not None:
         prices = {"other": dish.prices.students.base_price}
     else:
         prices = {}

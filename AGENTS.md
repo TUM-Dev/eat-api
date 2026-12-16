@@ -4,7 +4,7 @@ Guidance for coding agents working in `TUM-Dev/eat-api`.
 
 ## Project Overview
 
-`eat-api` scrapes daily/weekly menus for student canteens around TUM (Munich, Garching, Weihenstephan, Straubing, Heilbronn), publishes them as a static JSON API (v2.1) and OpenMensa XML feeds, translates menus to English via DeepL, and deploys the result to the `gh-pages` branch.
+`eat-api` scrapes daily/weekly menus for student canteens around TUM (Munich, Garching, Weihenstephan, Straubing, Heilbronn), publishes them as a static JSON API (v3.0) and OpenMensa XML feeds, translates menus to English via DeepL, and deploys the result to the `gh-pages` branch.
 
 There are **two distinct branches**:
 - `master`: Python scraper, CLI, translation script, tests, OpenAPI spec (`openapi.yml`), and GitHub Actions workflows.
@@ -14,7 +14,7 @@ There are **two distinct branches**:
 
 - `src/entities.py` — Domain models (`Canteen`, `Location`, `OpenHours`, `Price`, `Prices`, `Label`, `Language`, `Dish`, `Menu`, `Week`).
 - `src/menu_parser.py` — Parser implementations (`StudentenwerkMenuParser`, `FMIBistroMenuParser`, `MedizinerMensaMenuParser`, `StraubingMensaMenuParser`, `MensaBildungscampusHeilbronnParser`).
-- `src/main.py` — CLI entry point, parser dispatch, JSON serialization (`JSON_VERSION = "2.1"`).
+- `src/main.py` — CLI entry point, parser dispatch, JSON serialization (`JSON_VERSION = "3.0"`).
 - `src/cli.py` — CLI argument parser.
 - `src/translate.py` — DeepL batch translation (`DE` → `EN-US`) with JSON cache (`en/translations.json`).
 - `src/openmensa.py` — OpenMensa XML feed generator (used for `fmi-bistro`).
@@ -55,7 +55,7 @@ System packages required for full parsing/builds on Linux: `poppler-utils` (`/us
 
 ## Conventions & Important Details
 
-- **Maintain v2 API compatibility**: Do not introduce breaking schema changes to published JSON endpoints (`<canteen>/<year>/<week>.json`, `<canteen>/combined/combined.json`, `all.json`, `canteens.json`, `enums/*.json`).
+- **Maintain v3 API compatibility**: Do not introduce breaking schema changes to published JSON endpoints (`<canteen>/<year>/<week>.json`, `<canteen>/combined/combined.json`, `all.json`, `canteens.json`, `enums/*.json`).
 - **Adding a canteen**:
   1. Add the enum entry to `Canteen` in `src/entities.py` (follow existing naming like `MENSA_*`, `STUBISTRO_*`, `STUCAFE_*`; `canteen_id` is auto-derived as lowercase hyphenated enum name).
   2. Register it in the corresponding `MenuParser.canteens` set in `src/menu_parser.py`.

@@ -92,22 +92,22 @@ class StudentenwerkMenuParser(MenuParser):
     # only the first values is used in the triplets which do not contain pizza.
     class SelfServiceBasePriceType(Enum):
         VEGETARIAN_SOUP_STEW = (0, 0, 0)
-        SAUSAGE = (0.5, 0.5, 0.5)
-        MEAT = (1.0, 1.0, 1.0)
-        FISH = (1.5, 1.5, 1.5)
-        PIZZA_VEGGIE = (4.5, 5.0, 6.0)
-        PIZZA_MEAT = (5.0, 5.5, 6.5)
+        SAUSAGE = (50, 50, 50)
+        MEAT = (100, 100, 100)
+        FISH = (150, 150, 150)
+        PIZZA_VEGGIE = (450, 500, 600)
+        PIZZA_MEAT = (500, 550, 650)
 
-        def __init__(self, p1, p2, p3):
+        def __init__(self, p1: int, p2: int, p3: int):
             self.price = (p1, p2, p3)
 
-    # meat and vegetarian base prices for Students, Staff, Guests
+    # meat and vegetarian base prices for Students, Staff, Guests (in cents)
     class SelfServicePricePerUnitType(Enum):
-        CLASSIC = 0.90, 1.15, 1.60
-        SOUP_STEW = 0.33, 1.15, 1.60
-        PIZZA = 0.0, 0.0, 0.0
+        CLASSIC = 90, 115, 160
+        SOUP_STEW = 33, 115, 160
+        PIZZA = 0, 0, 0
 
-        def __init__(self, students: float, staff: float, guests: float):
+        def __init__(self, students: int, staff: int, guests: int):
             self.students = students
             self.staff = staff
             self.guests = guests
@@ -162,27 +162,27 @@ class StudentenwerkMenuParser(MenuParser):
         "Wt": {Label.MOLLUSCS},
     }
 
-    # Students, Staff, Guests
+    # Students, Staff, Guests (in cents)
     # Looks like those are the fallback prices
-    prices_mensa_weihenstephan_mensa_lothstrasse: Dict[str, Tuple[Price, Price, Price]] = {
-        "StudiTopf": Prices(Price(1.00), Price(2.90), Price(3.90)),
-        "Gericht 1": Prices(Price(2.95), Price(3.90), Price(5.10)),
-        "Gericht 2": Prices(Price(3.35), Price(4.60), Price(5.90)),
-        "Gericht 3": Prices(Price(3.65), Price(4.95), Price(6.30)),
-        "Gericht 4": Prices(Price(4.15), Price(5.30), Price(6.70)),
-        "Gericht 5": Prices(Price(4.65), Price(5.65), Price(7.10)),
-        "Gericht 6": Prices(Price(5.25), Price(6.25), Price(7.80)),
-        "Beilage 1": Prices(Price(0.80), Price(1.05), Price(1.50)),
-        "Brot": Prices(Price(0.80), Price(1.05), Price(1.50)),
-        "Obst": Prices(Price(0.80), Price(1.05), Price(1.50)),
-        "Beilage 2": Prices(Price(0.90), Price(1.25), Price(1.70)),
-        "Beilage 3": Prices(Price(1.10), Price(1.45), Price(2.00)),
-        "Beilage 4": Prices(Price(1.60), Price(1.80), Price(2.60)),
-        "Pizza Veggie": Prices(Price(4.50), Price(5.00), Price(6.00)),
-        "Pizza - Veggie": Prices(Price(4.50), Price(5.00), Price(6.00)),
-        "Pizza Wurst": Prices(Price(5.00), Price(5.50), Price(6.50)),
-        "Pizza - Wurst. Schinken. Fisch. Meeresfrüchte": Prices(Price(5.00), Price(5.50), Price(6.50)),
-        "Salatbuffet": Prices(Price(0, 0.90, "100g"), Price(0, 1.15, "100g"), Price(0, 1.60, "100g")),
+    prices_mensa_weihenstephan_mensa_lothstrasse: Dict[str, Prices] = {
+        "StudiTopf": Prices(Price(100), Price(290), Price(390)),
+        "Gericht 1": Prices(Price(295), Price(390), Price(510)),
+        "Gericht 2": Prices(Price(335), Price(460), Price(590)),
+        "Gericht 3": Prices(Price(365), Price(495), Price(630)),
+        "Gericht 4": Prices(Price(415), Price(530), Price(670)),
+        "Gericht 5": Prices(Price(465), Price(565), Price(710)),
+        "Gericht 6": Prices(Price(525), Price(625), Price(780)),
+        "Beilage 1": Prices(Price(80), Price(105), Price(150)),
+        "Brot": Prices(Price(80), Price(105), Price(150)),
+        "Obst": Prices(Price(80), Price(105), Price(150)),
+        "Beilage 2": Prices(Price(90), Price(125), Price(170)),
+        "Beilage 3": Prices(Price(110), Price(145), Price(200)),
+        "Beilage 4": Prices(Price(160), Price(180), Price(260)),
+        "Pizza Veggie": Prices(Price(450), Price(500), Price(600)),
+        "Pizza - Veggie": Prices(Price(450), Price(500), Price(600)),
+        "Pizza Wurst": Prices(Price(500), Price(550), Price(650)),
+        "Pizza - Wurst. Schinken. Fisch. Meeresfrüchte": Prices(Price(500), Price(550), Price(650)),
+        "Salatbuffet": Prices(Price(0, 90, "100g"), Price(0, 115, "100g"), Price(0, 160, "100g")),
     }
 
     @staticmethod
@@ -485,9 +485,9 @@ class FMIBistroMenuParser(MenuParser):
                         break
                     label_str, price_cents = label_str_and_price_optional
                     dish_prices = Prices(
-                        Price.from_cents(price_cents),
-                        Price.from_cents(price_cents),
-                        Price.from_cents(price_cents + self.GUEST_SURCHARGE_CENTS),
+                        Price(price_cents),
+                        Price(price_cents),
+                        Price(price_cents + self.GUEST_SURCHARGE_CENTS),
                     )
                     labels = FMIBistroMenuParser._parse_label(label_str)
 
@@ -616,7 +616,7 @@ class MedizinerMensaMenuParser(MenuParser):
         dish_price = Prices()
         for match in re.findall(self.price_regex, dish_str):
             if len(match) > 0:
-                dish_price = Prices(Price.from_cents(Price.parse_cents(match[0])))
+                dish_price = Prices(Price(Price.parse_cents(match[0])))
         dish_str = re.sub(self.price_regex, "", dish_str)
 
         return Dish(dish_str, dish_price, labels, "Tagesgericht")
@@ -872,9 +872,9 @@ class StraubingMensaMenuParser(MenuParser):
 
         # prices are given as string with , instead of . as separator
         prices = Prices(
-            Price.from_cents(Price.parse_cents(data[6])),
-            Price.from_cents(Price.parse_cents(data[7])),
-            Price.from_cents(Price.parse_cents(data[8])),
+            Price(Price.parse_cents(data[6])),
+            Price(Price.parse_cents(data[7])),
+            Price(Price.parse_cents(data[8])),
         )
         dish_type = data[2]
 
@@ -915,9 +915,9 @@ class MensaBildungscampusHeilbronnParser(MenuParser):
             return Dish(
                 element["name"],
                 Prices(
-                    Price(0, element["prices"]["students"], "Portion"),
-                    Price(0, element["prices"]["employees"], "Portion"),
-                    Price(0, element["prices"]["others"], "Portion"),
+                    Price(0, Price.euros_to_cents(element["prices"]["students"]), "Portion"),
+                    Price(0, Price.euros_to_cents(element["prices"]["employees"]), "Portion"),
+                    Price(0, Price.euros_to_cents(element["prices"]["others"]), "Portion"),
                 ),
                 set(),
                 element["category"],

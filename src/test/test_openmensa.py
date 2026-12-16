@@ -11,7 +11,7 @@ def test_should_add_dish_to_canteen():
     dateobj = date(2017, 3, 27)
     dish = Dish(
         "Gulasch vom Schwein",
-        Prices(Price(1.9)),
+        Prices(Price(190)),
         {Label.PORK, Label.GLUTEN, Label.BARLEY, Label.WHEAT, Label.GARLIC, Label.MILK},
         "Tagesgericht",
     )
@@ -30,60 +30,60 @@ def test_should_add_week_to_canteen():
     date_fri2 = date(2017, 11, 10)
     dish_aktion2 = Dish(
         "Pochiertes Lachsfilet mit Dillsoße dazu Minze-Reis",
-        Prices(Price(6.5)),
+        Prices(Price(650)),
         {Label.CELERY, Label.MILK},
         "Tagesgericht",
     )
-    dish1_mon2 = Dish("Dampfkartoffeln mit Zucchinigemüse", Prices(Price(3.6)), {Label.CELERY}, "Tagesgericht")
+    dish1_mon2 = Dish("Dampfkartoffeln mit Zucchinigemüse", Prices(Price(360)), {Label.CELERY}, "Tagesgericht")
     dish2_mon2 = Dish(
         "Valess-Schnitzel mit Tomaten-Couscous",
-        Prices(Price(4.3)),
+        Prices(Price(430)),
         {Label.CELERY, Label.GLUTEN, Label.CHICKEN_EGGS, Label.MILK},
         "Tagesgericht",
     )
     dish3_mon2 = Dish(
         "Kasslerpfanne mit frischen Champignons und Spätzle",
-        Prices(Price(4.9)),
+        Prices(Price(490)),
         {Label.CELERY, Label.MILK},
         "Tagesgericht",
     )
-    dish1_tue2 = Dish("Gemüsereispfanne mit geräuchertem Tofu", Prices(Price(3.6)), {Label.CELERY}, "Tagesgericht")
+    dish1_tue2 = Dish("Gemüsereispfanne mit geräuchertem Tofu", Prices(Price(360)), {Label.CELERY}, "Tagesgericht")
     dish2_tue2 = Dish(
         "Schweineschnitzel in Karottenpanade mit Rosmarin- Risoleekartoffeln",
-        Prices(Price(5.3)),
+        Prices(Price(530)),
         {Label.CELERY, Label.GLUTEN, Label.CHICKEN_EGGS},
         "Tagesgericht",
     )
-    dish1_wed2 = Dish("Spaghetti al Pomodoro", Prices(Price(3.6)), {Label.CELERY, Label.GLUTEN}, "Tagesgericht")
+    dish1_wed2 = Dish("Spaghetti al Pomodoro", Prices(Price(360)), {Label.CELERY, Label.GLUTEN}, "Tagesgericht")
     dish2_wed2 = Dish(
         "Krustenbraten vom Schwein mit Kartoffelknödel und Krautsalat",
-        Prices(Price(5.3)),
+        Prices(Price(530)),
         {Label.CELERY, Label.GLUTEN},
         "Tagesgericht",
     )
     dish1_thu2 = Dish(
         "Red-Thaicurrysuppe mit Gemüse und Kokosmilch",
-        Prices(Price(2.9)),
+        Prices(Price(290)),
         {Label.CELERY},
         "Tagesgericht",
     )
     dish2_thu2 = Dish(
         "Senf-Eier mit Salzkartoffeln",
-        Prices(Price(3.8)),
+        Prices(Price(380)),
         {Label.CELERY, Label.MUSTARD, Label.MILK},
         "Tagesgericht",
     )
     dish3_thu2 = Dish(
         "Putengyros mit Zaziki und Tomatenreis",
-        Prices(Price(5.3)),
+        Prices(Price(530)),
         {Label.CELERY, Label.MILK},
         "Tagesgericht",
     )
-    dish1_fri2 = Dish("Spiralnudeln mit Ratatouillegemüse", Prices(Price(3.6)), {Label.GLUTEN}, "Tagesgericht")
-    dish2_fri2 = Dish("Milchreis mit warmen Sauerkirschen", Prices(Price(3)), {Label.MILK}, "Tagesgericht")
+    dish1_fri2 = Dish("Spiralnudeln mit Ratatouillegemüse", Prices(Price(360)), {Label.GLUTEN}, "Tagesgericht")
+    dish2_fri2 = Dish("Milchreis mit warmen Sauerkirschen", Prices(Price(300)), {Label.MILK}, "Tagesgericht")
     dish3_fri2 = Dish(
         "Lasagne aus Seelachs und Blattspinat",
-        Prices(Price(5.3)),
+        Prices(Price(530)),
         {Label.CELERY, Label.GLUTEN, Label.MILK},
         "Tagesgericht",
     )

@@ -11,93 +11,73 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from utils import json_util
 
 
-def _normalize_euro_amount(value: Optional[float]) -> Optional[float]:
-    if value is None:
-        return None
-    if isinstance(value, int) and not isinstance(value, bool):
-        return value
-    cents = int((Decimal(str(value)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-    return cents / 100
-
-
 class ApiRepresentable:
     def to_api_representation(self) -> Dict[str, object]:
         return {}
 
 
 class Price:
-    _base_price: Optional[float]
-    _price_per_unit: Optional[float]
+    base_price_in_cents: Optional[int]
+    price_per_unit_in_cents: Optional[int]
     unit: Optional[str]
 
     def __init__(
         self,
-        base_price: Optional[float] = None,
-        price_per_unit: Optional[float] = None,
+        base_price_in_cents: Optional[int] = None,
+        price_per_unit_in_cents: Optional[int] = None,
         unit: Optional[str] = None,
     ):
-        self.base_price = base_price
-        self.price_per_unit = price_per_unit
+        self.base_price_in_cents = base_price_in_cents
+        self.price_per_unit_in_cents = price_per_unit_in_cents
         self.unit = unit
 
     @property
     def base_price(self) -> Optional[float]:
-        return self._base_price
-
-    @base_price.setter
-    def base_price(self, value: Optional[float]) -> None:
-        self._base_price = _normalize_euro_amount(value)
+        return self.base_price_in_cents / 100 if self.base_price_in_cents is not None else None
 
     @property
     def price_per_unit(self) -> Optional[float]:
-        return self._price_per_unit
+        return self.price_per_unit_in_cents / 100 if self.price_per_unit_in_cents is not None else None
 
-    @price_per_unit.setter
-    def price_per_unit(self, value: Optional[float]) -> None:
-        self._price_per_unit = _normalize_euro_amount(value)
+    @staticmethod
+    def euros_to_cents(value: Optional[float]) -> Optional[int]:
+        if value is None:
+            return None
+        return int((Decimal(str(value)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
     @staticmethod
     def parse_cents(price_str: str) -> int:
         normalized = price_str.replace("€", "").replace(",", ".").strip()
         return int((Decimal(normalized) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
-    @classmethod
-    def from_cents(
-        cls,
-        base_price_cents: Optional[int] = None,
-        price_per_unit_cents: Optional[int] = None,
-        unit: Optional[str] = None,
-    ) -> Price:
-        return cls(
-            base_price=base_price_cents / 100 if base_price_cents is not None else None,
-            price_per_unit=price_per_unit_cents / 100 if price_per_unit_cents is not None else None,
-            unit=unit,
-        )
-
     def __repr__(self):
         if self.price_per_unit and self.unit:
-            if isinstance(self.base_price, float):
+            if self.base_price is not None:
                 return f"{self.base_price: .2f}€ + {self.price_per_unit: .2f} {self.unit}"
             return f"{self.base_price} + {self.price_per_unit} {self.unit}"
-        if isinstance(self.base_price, float):
+        if self.base_price is not None:
             return f"{self.base_price: .2f}€"
         return f"{self.base_price}"
 
     def __eq__(self, other: Any) -> bool:
         if isinstance(other, self.__class__):
             return (
-                self.base_price == other.base_price
-                and self.price_per_unit == other.price_per_unit
+                self.base_price_in_cents == other.base_price_in_cents
+                and self.price_per_unit_in_cents == other.price_per_unit_in_cents
                 and self.unit == other.unit
             )
         return False
 
     def to_json_obj(self):
-        return {"base_price": self.base_price, "price_per_unit": self.price_per_unit, "unit": self.unit}
+        return {
+            "base_price_in_cents": self.base_price_in_cents,
+            "price_per_unit_in_cents": self.price_per_unit_in_cents,
+            "unit": self.unit,
+        }
 
     def __hash__(self) -> int:
         # https://stackoverflow.com/questions/4005318/how-to-implement-a-good-hash-function-in-python
-        return (hash(self.base_price) << 1) ^ hash(self.price_per_unit) ^ hash(self.unit)
+        return (hash(self.base_price_in_cents) << 1) ^ hash(self.price_per_unit_in_cents) ^ hash(self.unit)
 
 
 class Prices:
@@ -117,13 +97,13 @@ class Prices:
         else:
             self.guests = guests
 
-    def set_base_price(self, base_price: float) -> None:
+    def set_base_price_in_cents(self, base_price_in_cents: int) -> None:
         if self.students is not None:
-            self.students.base_price = base_price
+            self.students.base_price_in_cents = base_price_in_cents
         if self.staff is not None:
-            self.staff.base_price = base_price
+            self.staff.base_price_in_cents = base_price_in_cents
         if self.guests is not None:
-            self.guests.base_price = base_price
+            self.guests.base_price_in_cents = base_price_in_cents
 
     def __eq__(self, other: Any) -> bool:
         if isinstance(other, self.__class__):

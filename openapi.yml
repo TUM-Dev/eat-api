@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
   title: eat-api
-  version: '2.1'
+  version: '3.0'
   description: Simple static API for some (student) food places in Munich.
 servers:
   - url: https://tum-dev.github.io/eat-api/{language}
@@ -246,7 +246,7 @@ components:
       properties:
         version:
           type: string
-          example: '2.1'
+          example: '3.0'
         canteen_id:
           $ref: '#/components/schemas/Canteen/properties/canteen_id'
         weeks:
@@ -314,16 +314,19 @@ components:
     Price:
       type: object
       properties:
-        base_price:
-          type: number
-          description: Base price of a dish
+        base_price_in_cents:
+          type: integer
+          nullable: true
+          description: Base price of a dish in cents
           example: 0
-        price_per_unit:
-          type: number
-          description: Price per unit as given
-          example: 0.75
+        price_per_unit_in_cents:
+          type: integer
+          nullable: true
+          description: Price per unit in cents as given
+          example: 75
         unit:
           type: string
+          nullable: true
           description: The unit used for calculating the price
           example: 100g
 tags:

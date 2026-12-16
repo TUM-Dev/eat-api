@@ -287,6 +287,13 @@ class Canteen(ApiRepresentable, Enum):
         None,
         OpenHours(("08:00", "14:30"), ("08:00", "14:30"), ("08:00", "14:30"), ("08:00", "14:30"), ("08:00", "14:00")),
     )
+    STUCAFE_ARCISSTR = (
+        "StuCafé Arcisstraße (Audimax)",
+        Location("Arcisstraße 21, 80333 München", 48.149513, 11.567171),
+        522,
+        None,
+        OpenHours(("08:00", "16:00"), ("08:00", "16:00"), ("08:00", "16:00"), ("08:00", "16:00"), ("08:00", "15:00")),
+    )
     STUCAFE_WEIHENSTEPHAN_MAXIMUS = (
         "StuCafé Weihenstephan-Maximus",
         Location(

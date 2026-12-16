@@ -55,7 +55,7 @@ See [here](https://tum-dev.github.io/eat-api/enums/labels.json).
 
 ### API
 
-The actual API is provided by static JSON files, which can be found in the gh-pages branch of this repository. These files are created through automatic travis builds. 
+GitHub Actions publishes static JSON files to the `gh-pages` branch. Each build includes only successfully retrieved menus in `all.json`. If a canteen is unavailable, its previously published files remain accessible, so check the menu dates. If no menus were retrieved, publication stops.
 The documentation can be found at: https://tum-dev.github.io/eat-api/docs
 
 Use the ISO week year and two-digit ISO week number in the menu URL. For example, December 30, 2024 falls in week `01` of `2025`.

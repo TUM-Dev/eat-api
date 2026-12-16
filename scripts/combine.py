@@ -1,44 +1,26 @@
 #!/bin/python3
 import json
 import os
-from typing import List
+import sys
+from pathlib import Path
 
 
-def get_combined_str() -> str:
-    os.chdir("dist")
-    files: List[str] = []
+def main(directory: Path = Path("dist")) -> None:
+    canteens = []
+    for path in sorted(directory.glob("*/combined/combined.json")):
+        with path.open(encoding="utf-8") as source:
+            menu = json.load(source)
+        if menu["weeks"]:
+            canteens.append(menu)
+        else:
+            print(f"Skipping empty menu in {path}", file=sys.stderr)
 
-    combined_df_name: str = "combined"
+    if not canteens:
+        sys.exit("No menus available. Refusing to publish an empty all.json.")
 
-    for directory in os.listdir("."):
-        if os.path.isdir(directory):
-            os.chdir(directory)
-            if os.path.isdir(combined_df_name):
-                os.chdir(combined_df_name)
-                if os.path.exists(combined_df_name + ".json"):
-                    files.append(os.path.join(os.getcwd(), combined_df_name + ".json"))
-                    print("Found " + combined_df_name + ".json for: " + directory)
-                os.chdir("..")
-            os.chdir("..")
-
-    out_str: str = '{"canteens": [\n'
-    for i, file in enumerate(files):
-        with open(file, encoding="utf-8") as in_file:
-            for line in in_file:
-                out_str += line
-            if i < len(files) - 1:
-                out_str += ","
-    out_str += "]}"
-    return out_str
-
-
-def main():
-    if os.path.isdir("dist"):
-        out_str: str = get_combined_str()
-        out_file_name: str = "all.json"
-        with open(out_file_name, "w", encoding="utf-8") as out_file:
-            json.dump(json.loads(out_str), out_file, separators=(",", ":"))
+    with (directory / "all.json").open("w", encoding="utf-8") as output:
+        json.dump({"canteens": canteens}, output, separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    main()
+    main(Path(os.environ.get("OUT_DIR", "dist")))

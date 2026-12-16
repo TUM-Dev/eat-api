@@ -25,7 +25,7 @@ jobs:
               run: |
                   sudo apt update -y
                   sudo apt install -y tree poppler-utils libxml2-dev libxslt1-dev
-                  uv sync --all-extras --dev
+                  uv sync --locked --all-extras --dev
 
             - name: Fetch translation cache
               uses: actions/checkout@v7

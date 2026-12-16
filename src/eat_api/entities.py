@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
-
-# Postponed Evaluation of Annotations to allow using a class inside a class for annotations
 from __future__ import annotations
 
 import datetime
+from collections.abc import Iterable
+from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from enum import Enum
 from typing import Any, Dict, List, Optional, Set, Tuple
-
-from eat_api.utils import json_util
 
 
 class ApiRepresentable:
@@ -16,20 +14,11 @@ class ApiRepresentable:
         return {}
 
 
+@dataclass(frozen=True)
 class Price:
-    base_price_in_cents: Optional[int]
-    price_per_unit_in_cents: Optional[int]
-    unit: Optional[str]
-
-    def __init__(
-        self,
-        base_price_in_cents: Optional[int] = None,
-        price_per_unit_in_cents: Optional[int] = None,
-        unit: Optional[str] = None,
-    ):
-        self.base_price_in_cents = base_price_in_cents
-        self.price_per_unit_in_cents = price_per_unit_in_cents
-        self.unit = unit
+    base_price_in_cents: Optional[int] = None
+    price_per_unit_in_cents: Optional[int] = None
+    unit: Optional[str] = None
 
     @property
     def base_price(self) -> Optional[float]:
@@ -50,7 +39,7 @@ class Price:
         normalized = price_str.replace("€", "").replace(",", ".").strip()
         return int((Decimal(normalized) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         if self.price_per_unit and self.unit:
             if self.base_price is not None:
                 return f"{self.base_price: .2f}€ + {self.price_per_unit: .2f} {self.unit}"
@@ -59,79 +48,46 @@ class Price:
             return f"{self.base_price: .2f}€"
         return f"{self.base_price}"
 
-    def __eq__(self, other: Any) -> bool:
-        if isinstance(other, self.__class__):
-            return (
-                self.base_price_in_cents == other.base_price_in_cents
-                and self.price_per_unit_in_cents == other.price_per_unit_in_cents
-                and self.unit == other.unit
-            )
-        return False
-
-    def to_json_obj(self):
+    def to_json_obj(self) -> Dict[str, Any]:
         return {
             "base_price_in_cents": self.base_price_in_cents,
             "price_per_unit_in_cents": self.price_per_unit_in_cents,
             "unit": self.unit,
         }
 
-    def __hash__(self) -> int:
-        # https://stackoverflow.com/questions/4005318/how-to-implement-a-good-hash-function-in-python
-        return (hash(self.base_price_in_cents) << 1) ^ hash(self.price_per_unit_in_cents) ^ hash(self.unit)
 
-
+@dataclass(frozen=True)
 class Prices:
-    students: Optional[Price]
-    staff: Optional[Price]
-    guests: Optional[Price]
+    students: Optional[Price] = None
+    staff: Optional[Price] = None
+    guests: Optional[Price] = None
 
-    def __init__(self, students: Optional[Price] = None, staff: Optional[Price] = None, guests: Optional[Price] = None):
-        self.students = students
-        # fall back to the students price if there is only one price available
-        if staff is None:
-            self.staff = self.students
-        else:
-            self.staff = staff
-        if guests is None:
-            self.guests = self.students
-        else:
-            self.guests = guests
+    def __post_init__(self) -> None:
+        # Fall back to the students price if there is only one price available.
+        # Safe because Price is frozen/immutable.
+        if self.staff is None:
+            object.__setattr__(self, "staff", self.students)
+        if self.guests is None:
+            object.__setattr__(self, "guests", self.students)
 
-    def set_base_price_in_cents(self, base_price_in_cents: int) -> None:
-        if self.students is not None:
-            self.students.base_price_in_cents = base_price_in_cents
-        if self.staff is not None:
-            self.staff.base_price_in_cents = base_price_in_cents
-        if self.guests is not None:
-            self.guests.base_price_in_cents = base_price_in_cents
-
-    def __eq__(self, other: Any) -> bool:
-        if isinstance(other, self.__class__):
-            return self.students == other.students and self.staff == other.staff and self.guests == other.guests
-        return False
-
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"students: {self.students}, staff: {self.staff}, guests: {self.guests}"
 
-    def to_json_obj(self):
+    def to_json_obj(self) -> Dict[str, Any]:
         return {
             "students": self.students.to_json_obj() if self.students is not None else None,
             "staff": self.staff.to_json_obj() if self.staff is not None else None,
             "guests": self.guests.to_json_obj() if self.guests is not None else None,
         }
 
-    def __hash__(self) -> int:
-        # https://stackoverflow.com/questions/4005318/how-to-implement-a-good-hash-function-in-python
-        return hash(self.students) ^ hash(self.staff) ^ hash(self.guests)
 
-
+@dataclass(frozen=True)
 class Location:
-    def __init__(self, address: str, latitude: float, longitude: float):
-        self.address = address
-        self.latitude = latitude
-        self.longitude = longitude
+    address: str
+    latitude: float
+    longitude: float
 
-    def to_json_obj(self):
+    def to_json_obj(self) -> Dict[str, Any]:
         return {
             "address": self.address,
             "latitude": self.latitude,
@@ -139,31 +95,33 @@ class Location:
         }
 
 
+@dataclass(frozen=True)
 class OpenHours:
-    def __init__(
-        self,
-        mon: Optional[Tuple[str, str]] = None,
-        tue: Optional[Tuple[str, str]] = None,
-        wed: Optional[Tuple[str, str]] = None,
-        thu: Optional[Tuple[str, str]] = None,
-        fri: Optional[Tuple[str, str]] = None,
-    ):
-        self.mon = mon
-        self.tue = tue
-        self.wed = wed
-        self.thu = thu
-        self.fri = fri
+    mon: Optional[Tuple[str, str]] = None
+    tue: Optional[Tuple[str, str]] = None
+    wed: Optional[Tuple[str, str]] = None
+    thu: Optional[Tuple[str, str]] = None
+    fri: Optional[Tuple[str, str]] = None
+
+    @classmethod
+    def weekdays(
+        cls,
+        start: str,
+        end: str,
+        *,
+        fri_end: Optional[str] = None,
+    ) -> OpenHours:
+        day = (start, end)
+        fri = (start, fri_end) if fri_end is not None else day
+        return cls(mon=day, tue=day, wed=day, thu=day, fri=fri)
 
     @staticmethod
     def day_to_obj(day: Optional[Tuple[str, str]]) -> Optional[Dict[str, str]]:
         if day:
-            return {
-                "start": day[0],
-                "end": day[1],
-            }
+            return {"start": day[0], "end": day[1]}
         return None
 
-    def to_json_obj(self):
+    def to_json_obj(self) -> Dict[str, Optional[Dict[str, str]]]:
         return {
             "mon": self.day_to_obj(self.mon),
             "tue": self.day_to_obj(self.tue),
@@ -173,250 +131,196 @@ class OpenHours:
         }
 
 
-class Canteen(ApiRepresentable, Enum):
-    # Some of the canteens do not use the general Studentenwerk system and therefore do not have an url_id.
-    def __init__(self, long_name: str, location: Location, url_id: int, queue_status: str, open_hours: OpenHours):
-        self.long_name = long_name
-        self.site = location
-        self.url_id = url_id
-        self.canteen_id = self.name.lower().replace("_", "-")
-        self.queue_status = queue_status
-        self.open_hours = open_hours
+@dataclass(frozen=True)
+class CanteenInfo:
+    long_name: str
+    location: Location
+    open_hours: OpenHours
+    url_id: Optional[int] = None
+    queue_status: Optional[str] = None
 
-    MENSA_ARCISSTR = (
-        "Mensa Arcisstraße",
-        Location("Arcisstraße 17, München", 48.14742, 11.56722),
-        421,
-        None,
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
+
+class Canteen(ApiRepresentable, Enum):
+    def __init__(self, info: CanteenInfo) -> None:
+        self.long_name = info.long_name
+        self.site = info.location
+        self.url_id = info.url_id
+        self.canteen_id = self.name.lower().replace("_", "-")
+        self.queue_status = info.queue_status
+        self.open_hours = info.open_hours
+
+    MENSA_ARCISSTR = CanteenInfo(
+        long_name="Mensa Arcisstraße",
+        location=Location("Arcisstraße 17, München", 48.14742, 11.56722),
+        url_id=421,
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
-    MENSA_GARCHING = (
-        "Mensa Garching",
-        Location("Boltzmannstraße 19, Garching", 48.268132, 11.672263),
-        422,
-        "https://mensa.liste.party/api/",
-        OpenHours(("10:45", "14:15"), ("10:45", "14:15"), ("10:45", "14:15"), ("10:45", "14:15"), ("10:45", "14:15")),
+    MENSA_GARCHING = CanteenInfo(
+        long_name="Mensa Garching",
+        location=Location("Boltzmannstraße 19, Garching", 48.268132, 11.672263),
+        url_id=422,
+        queue_status="https://mensa.liste.party/api/",
+        open_hours=OpenHours.weekdays("10:45", "14:15"),
     )
-    MENSA_LEOPOLDSTR = (
-        "Mensa Leopoldstraße",
-        Location("Leopoldstraße 13a, München", 48.156311, 11.582446),
-        411,
-        None,
-        OpenHours(("11:00", "14:30"), ("11:00", "14:30"), ("11:00", "14:30"), ("11:00", "14:30"), ("11:00", "14:00")),
+    MENSA_LEOPOLDSTR = CanteenInfo(
+        long_name="Mensa Leopoldstraße",
+        location=Location("Leopoldstraße 13a, München", 48.156311, 11.582446),
+        url_id=411,
+        open_hours=OpenHours.weekdays("11:00", "14:30", fri_end="14:00"),
     )
-    MENSA_LOTHSTR = (
-        "Mensa Lothstraße",
-        Location("Lothstraße 13d, München", 48.153989, 11.552424),
-        431,
-        "https://api.redcube.dev/v1/capacity/MENSA_LOTHSTR",
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
+    MENSA_LOTHSTR = CanteenInfo(
+        long_name="Mensa Lothstraße",
+        location=Location("Lothstraße 13d, München", 48.153989, 11.552424),
+        url_id=431,
+        queue_status="https://api.redcube.dev/v1/capacity/MENSA_LOTHSTR",
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
-    MENSA_MARTINSRIED = (
-        "Mensa Martinsried",
-        Location("Großhaderner Straße 44, Plategg", 48.109824, 11.460006),
-        412,
-        None,
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
+    MENSA_MARTINSRIED = CanteenInfo(
+        long_name="Mensa Martinsried",
+        location=Location("Großhaderner Straße 44, Plategg", 48.109824, 11.460006),
+        url_id=412,
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
-    MENSA_PASING = (
-        "Mensa Pasing",
-        Location("Am Stadtpark 20, München", 48.141568, 11.451119),
-        432,
-        "https://api.redcube.dev/v1/capacity/MENSA_PASING",
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
+    MENSA_PASING = CanteenInfo(
+        long_name="Mensa Pasing",
+        location=Location("Am Stadtpark 20, München", 48.141568, 11.451119),
+        url_id=432,
+        queue_status="https://api.redcube.dev/v1/capacity/MENSA_PASING",
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
-    MENSA_OTTOBRUNN = (
-        "Mensa Ottobrunn-Taufkirchen",
-        Location("Willy-Messerschmitt-Straße 5, 82024 Taufkirchen", 48.048873, 11.656094),
-        433,
-        None,
-        OpenHours(("11:00", "15:00"), ("11:00", "15:00"), ("11:00", "15:00"), ("11:00", "15:00"), ("11:00", "15:00")),
+    MENSA_OTTOBRUNN = CanteenInfo(
+        long_name="Mensa Ottobrunn-Taufkirchen",
+        location=Location("Willy-Messerschmitt-Straße 5, 82024 Taufkirchen", 48.048873, 11.656094),
+        url_id=433,
+        open_hours=OpenHours.weekdays("11:00", "15:00"),
     )
-    MENSA_WEIHENSTEPHAN = (
-        "Mensa Weihenstephan",
-        Location(
-            "Maximus-von-Imhof-Forum 5, Freising",
-            48.39959,
-            11.723147,
+    MENSA_WEIHENSTEPHAN = CanteenInfo(
+        long_name="Mensa Weihenstephan",
+        location=Location("Maximus-von-Imhof-Forum 5, Freising", 48.39959, 11.723147),
+        url_id=423,
+        open_hours=OpenHours.weekdays("11:00", "13:30"),
+    )
+    STUBISTRO_ARCISSTR = CanteenInfo(
+        long_name="StuBistro Arcisstraße",
+        location=Location("Arcisstraße 12, 80333 München", 48.146008, 11.567606),
+        url_id=450,
+        open_hours=OpenHours.weekdays("09:00", "15:00"),
+    )
+    STUBISTRO_GOETHESTR = CanteenInfo(
+        long_name="StuBistro Goethestraße",
+        location=Location("Goethestraße 70, München", 48.131396, 11.558264),
+        url_id=418,
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
+    )
+    STUBISTRO_BUTENANDSTR = CanteenInfo(
+        long_name="StuBistro Butenandstraße",
+        location=Location("Butenandtstraße 13, Gebäude F, München", 48.113744, 11.467514),
+        url_id=414,
+        open_hours=OpenHours.weekdays("09:00", "15:00", fri_end="14:30"),
+    )
+    STUBISTRO_ROSENHEIM = CanteenInfo(
+        long_name="StuBistro Rosenheim",
+        location=Location("Hochschulstraße 1, Rosenheim", 47.867344, 12.107559),
+        url_id=441,
+        open_hours=OpenHours.weekdays("09:00", "15:30", fri_end="14:00"),
+    )
+    STUBISTRO_SCHELLINGSTR = CanteenInfo(
+        long_name="StuBistro Schellingstraße",
+        location=Location("Schellingstraße 3, München", 48.148893, 11.579027),
+        url_id=416,
+        open_hours=OpenHours.weekdays("09:00", "16:30", fri_end="14:30"),
+    )
+    STUBISTRO_MARTINSRIED = CanteenInfo(
+        long_name="StuBistro Martinsried",
+        location=Location("Großhadernerstr. 9a, 82152 Planegg-Martinsried", 48.109994, 11.458461),
+        url_id=415,
+        open_hours=OpenHours.weekdays("08:30", "14:30"),
+    )
+    STUCAFE_ADALBERTSTR = CanteenInfo(
+        long_name="StuCafé Adalbertstraße",
+        location=Location("Adalbertstraße 5, München", 48.151374, 11.580448),
+        url_id=452,
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
+    )
+    STUCAFE_AKADEMIE_WEIHENSTEPHAN = CanteenInfo(
+        long_name="StuCafé Akademie Weihenstephan",
+        location=Location("Alte Akademie 1, Freising", 48.3948, 11.729338),
+        url_id=456,
+        open_hours=OpenHours.weekdays("08:00", "14:30", fri_end="14:00"),
+    )
+    STUCAFE_ARCISSTR = CanteenInfo(
+        long_name="StuCafé Arcisstraße (Audimax)",
+        location=Location("Arcisstraße 21, 80333 München", 48.149513, 11.567171),
+        url_id=522,
+        open_hours=OpenHours.weekdays("08:00", "16:00", fri_end="15:00"),
+    )
+    STUCAFE_WEIHENSTEPHAN_MAXIMUS = CanteenInfo(
+        long_name="StuCafé Weihenstephan-Maximus",
+        location=Location("Maximus-von-Imhof-Forum 5, 85354 Freising", 48.399751, 11.723394),
+        url_id=454,
+        open_hours=OpenHours.weekdays("08:30", "15:00", fri_end="14:00"),
+    )
+    STUCAFE_BOLTZMANNSTR = CanteenInfo(
+        long_name="StuBistro Boltzmannstraße",
+        location=Location("Boltzmannstraße 15, Garching", 48.265768, 11.667593),
+        url_id=457,
+        open_hours=OpenHours.weekdays("08:30", "16:30", fri_end="15:00"),
+    )
+    STUCAFE_CONNOLLYSTR = CanteenInfo(
+        long_name="StuCafé Connollystraße",
+        location=Location("Connollystraße 32, München", 48.180179, 11.544467),
+        url_id=425,
+        open_hours=OpenHours.weekdays("09:00", "15:00", fri_end="14:00"),
+    )
+    STUCAFE_GARCHING = CanteenInfo(
+        long_name="StuBistro Garching",
+        location=Location("Boltzmannstraße 19, Garching", 48.268268, 11.6717),
+        url_id=426,
+        open_hours=OpenHours.weekdays("09:00", "16:00", fri_end="15:00"),
+    )
+    STUCAFE_KARLSTR = CanteenInfo(
+        long_name="StuCafé Karlstraße",
+        location=Location("Karlstraße 6, München", 48.142759, 11.568432),
+        url_id=532,
+        open_hours=OpenHours.weekdays("08:15", "15:00"),
+    )
+    STUCAFE_PASING = CanteenInfo(
+        long_name="StuCafé Pasing",
+        location=Location("Am Stadtpark 20, München", 48.141568, 11.451119),
+        url_id=534,
+        queue_status="https://api.redcube.dev/v1/capacity/STUCAFE_PASING",
+        open_hours=OpenHours(
+            mon=("07:45", "16:15"),
+            tue=("07:45", "16:15"),
+            wed=("07:45", "16:00"),
+            thu=("07:45", "16:00"),
+            fri=("07:45", "14:30"),
         ),
-        423,
-        None,
-        OpenHours(("11:00", "13:30"), ("11:00", "13:30"), ("11:00", "13:30"), ("11:00", "13:30"), ("11:00", "13:30")),
     )
-    STUBISTRO_ARCISSTR = (
-        "StuBistro Arcisstraße",
-        Location("Arcisstraße 12, 80333 München", 48.146008, 11.567606),
-        450,
-        None,
-        OpenHours(("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00")),
+    FMI_BISTRO = CanteenInfo(
+        long_name="FMI Bistro Garching",
+        location=Location("Boltzmannstraße 3, 85748 Garching", 48.262408, 11.668028),
+        open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
-    STUBISTRO_GOETHESTR = (
-        "StuBistro Goethestraße",
-        Location("Goethestraße 70, München", 48.131396, 11.558264),
-        418,
-        None,
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
+    MEDIZINER_MENSA = CanteenInfo(
+        long_name="Mediziner Mensa",
+        location=Location("Ismaninger Straße 22, 81675 München", 48.136569, 11.5993226),
+        open_hours=OpenHours.weekdays("08:00", "15:30"),
     )
-    STUBISTRO_BUTENANDSTR = (
-        "StuBistro Butenandstraße",
-        Location(
-            "Butenandtstraße 13, Gebäude F, München",
-            48.113744,
-            11.467514,
-        ),
-        414,
-        None,
-        OpenHours(("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "14:30")),
+    MENSA_STRAUBING = CanteenInfo(
+        long_name="Mensa Straubing",
+        location=Location("Schulgasse 22, 94315 Straubing", 48.8845587, 12.5829364),
+        open_hours=OpenHours.weekdays("07:30", "15:00", fri_end="14:30"),
     )
-    STUBISTRO_ROSENHEIM = (
-        "StuBistro Rosenheim",
-        Location("Hochschulstraße 1, Rosenheim", 47.867344, 12.107559),
-        441,
-        None,
-        OpenHours(("09:00", "15:30"), ("09:00", "15:30"), ("09:00", "15:30"), ("09:00", "15:30"), ("09:00", "14:00")),
-    )
-    STUBISTRO_SCHELLINGSTR = (
-        "StuBistro Schellingstraße",
-        Location(
-            "Schellingstraße 3, München",
-            48.148893,
-            11.579027,
-        ),
-        416,
-        None,
-        OpenHours(("09:00", "16:30"), ("09:00", "16:30"), ("09:00", "16:30"), ("09:00", "16:30"), ("09:00", "14:30")),
-    )
-    STUBISTRO_MARTINSRIED = (
-        "StuBistro Martinsried",
-        Location("Großhadernerstr. 9a, 82152 Planegg-Martinsried", 48.109994, 11.458461),
-        415,
-        None,
-        OpenHours(("08:30", "14:30"), ("08:30", "14:30"), ("08:30", "14:30"), ("08:30", "14:30"), ("08:30", "14:30")),
-    )
-    STUCAFE_ADALBERTSTR = (
-        "StuCafé Adalbertstraße",
-        Location("Adalbertstraße 5, München", 48.151374, 11.580448),
-        452,
-        None,
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
-    )
-    STUCAFE_AKADEMIE_WEIHENSTEPHAN = (
-        "StuCafé Akademie Weihenstephan",
-        Location(
-            "Alte Akademie 1, Freising",
-            48.3948,
-            11.729338,
-        ),
-        456,
-        None,
-        OpenHours(("08:00", "14:30"), ("08:00", "14:30"), ("08:00", "14:30"), ("08:00", "14:30"), ("08:00", "14:00")),
-    )
-    STUCAFE_ARCISSTR = (
-        "StuCafé Arcisstraße (Audimax)",
-        Location("Arcisstraße 21, 80333 München", 48.149513, 11.567171),
-        522,
-        None,
-        OpenHours(("08:00", "16:00"), ("08:00", "16:00"), ("08:00", "16:00"), ("08:00", "16:00"), ("08:00", "15:00")),
-    )
-    STUCAFE_WEIHENSTEPHAN_MAXIMUS = (
-        "StuCafé Weihenstephan-Maximus",
-        Location(
-            "Maximus-von-Imhof-Forum 5, 85354 Freising",
-            48.399751,
-            11.723394,
-        ),
-        454,
-        None,
-        OpenHours(("08:30", "15:00"), ("08:30", "15:00"), ("08:30", "15:00"), ("08:30", "15:00"), ("08:30", "14:00")),
-    )
-    STUCAFE_BOLTZMANNSTR = (
-        "StuBistro Boltzmannstraße",
-        Location(
-            "Boltzmannstraße 15, Garching",
-            48.265768,
-            11.667593,
-        ),
-        457,
-        None,
-        OpenHours(("08:30", "16:30"), ("08:30", "16:30"), ("08:30", "16:30"), ("08:30", "16:30"), ("08:30", "15:00")),
-    )
-    STUCAFE_CONNOLLYSTR = (
-        "StuCafé Connollystraße",
-        Location(
-            "Connollystraße 32, München",
-            48.180179,
-            11.544467,
-        ),
-        425,
-        None,
-        OpenHours(("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "15:00"), ("09:00", "14:00")),
-    )
-    STUCAFE_GARCHING = (
-        "StuBistro Garching",
-        Location(
-            "Boltzmannstraße 19, Garching",
-            48.268268,
-            11.6717,
-        ),
-        426,
-        None,
-        OpenHours(("09:00", "16:00"), ("09:00", "16:00"), ("09:00", "16:00"), ("09:00", "16:00"), ("09:00", "15:00")),
-    )
-    STUCAFE_KARLSTR = (
-        "StuCafé Karlstraße",
-        Location("Karlstraße 6, München", 48.142759, 11.568432),
-        532,
-        None,
-        OpenHours(("08:15", "15:00"), ("08:15", "15:00"), ("08:15", "15:00"), ("08:15", "15:00"), ("08:15", "15:00")),
-    )
-    STUCAFE_PASING = (
-        "StuCafé Pasing",
-        Location("Am Stadtpark 20, München", 48.141568, 11.451119),
-        534,
-        "https://api.redcube.dev/v1/capacity/STUCAFE_PASING",
-        OpenHours(("07:45", "16:15"), ("07:45", "16:15"), ("07:45", "16:00"), ("07:45", "16:00"), ("07:45", "14:30")),
-    )
-    FMI_BISTRO = (
-        "FMI Bistro Garching",
-        Location("Boltzmannstraße 3, 85748 Garching", 48.262408, 11.668028),
-        None,
-        None,
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
-    )
-    MEDIZINER_MENSA = (
-        "Mediziner Mensa",
-        Location("Ismaninger Straße 22, 81675 München", 48.136569, 11.5993226),
-        None,
-        None,
-        OpenHours(("08:00", "15:30"), ("08:00", "15:30"), ("08:00", "15:30"), ("08:00", "15:30"), ("08:00", "15:30")),
-    )
-    MENSA_STRAUBING = (
-        "Mensa Straubing",
-        Location("Schulgasse 22, 94315 Straubing", 48.8845587, 12.5829364),
-        None,
-        None,
-        OpenHours(("07:30", "15:00"), ("07:30", "15:00"), ("07:30", "15:00"), ("07:30", "15:00"), ("07:30", "14:30")),
-    )
-    MENSA_BILDUNGSCAMPUS_HEILBRONN = (
-        "Mensa Bildungscampus Heilbronn",
-        Location("Bildungscampus 8, 74076 Heilbronn", 49.14863559683538, 9.21598792582061),
-        None,
-        None,
-        OpenHours(("11:00", "14:30"), ("11:00", "14:30"), ("11:00", "14:30"), ("11:00", "14:30"), ("11:00", "14:30")),
+    MENSA_BILDUNGSCAMPUS_HEILBRONN = CanteenInfo(
+        long_name="Mensa Bildungscampus Heilbronn",
+        location=Location("Bildungscampus 8, 74076 Heilbronn", 49.14863559683538, 9.21598792582061),
+        open_hours=OpenHours.weekdays("11:00", "14:30"),
     )
 
     @staticmethod
     def get_canteen_by_str(canteen_str: str) -> Canteen:
         return Canteen[canteen_str.upper().replace("-", "_")]
-
-    def to_json_obj(self):
-        return {
-            "canteen_id": self.canteen_id,
-            "name": self.name,
-            "long_name": self.long_name,
-            "location": self.site.to_json_obj(),
-            "url_id": self.url_id,
-        }
 
     def to_api_representation(self) -> Dict[str, object]:
         return {
@@ -430,7 +334,7 @@ class Canteen(ApiRepresentable, Enum):
 
 
 class Language(ApiRepresentable, Enum):
-    def __init__(self, base_url: str, label: str, flag: str):
+    def __init__(self, base_url: str, label: str, flag: str) -> None:
         self.base_url = base_url
         self.label = label
         self.flag = flag
@@ -448,7 +352,7 @@ class Language(ApiRepresentable, Enum):
 
 
 class Label(ApiRepresentable, Enum):
-    def __init__(self, text: Dict[Language, str], abbreviation: str):
+    def __init__(self, text: Dict[Language, str], abbreviation: str) -> None:
         self.text = text
         self.abbreviation = abbreviation
 
@@ -507,7 +411,7 @@ class Label(ApiRepresentable, Enum):
     VEGAN = {Language.DE: "Vegan", Language.EN: "vegan"}, "🫑"
     VEGETARIAN = {Language.DE: "Vegetarisch", Language.EN: "vegetarian"}, "🥕"
 
-    def __lt__(self, other):
+    def __lt__(self, other: object) -> bool:
         if self.__class__ is other.__class__:
             return self.name < other.name
         return NotImplemented
@@ -544,53 +448,37 @@ class Label(ApiRepresentable, Enum):
         }:
             labels |= {Label.MEAT}
 
-    def to_json_obj(self):
-        return {
-            "name": self.name,
-            "text": json_util.dict_to_json_dict(self.text),
-            "abbreviation": self.abbreviation,
-        }
-
     def to_api_representation(self) -> Dict[str, object]:
         return {
             "enum_name": self.name,
-            "text": json_util.dict_to_json_dict(self.text),
+            "text": {lang.name: text for lang, text in self.text.items()},
             "abbreviation": self.abbreviation,
         }
 
 
+@dataclass(frozen=True)
 class Dish:
     name: str
     prices: Prices
-    labels: Set[Label]
+    labels: frozenset[Label]
     dish_type: str
 
     def __init__(
         self,
         name: str,
         prices: Prices,
-        labels: Set[Label],
+        labels: Iterable[Label],
         dish_type: str,
-    ):
-        self.name = name
-        self.prices = prices
-        self.labels = labels
-        self.dish_type = dish_type
+    ) -> None:
+        object.__setattr__(self, "name", name)
+        object.__setattr__(self, "prices", prices)
+        object.__setattr__(self, "labels", frozenset(labels))
+        object.__setattr__(self, "dish_type", dish_type)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{self.name} {str(sorted(self.labels))}: {str(self.prices)}"
 
-    def __eq__(self, other: Any) -> bool:
-        if isinstance(other, self.__class__):
-            return (
-                self.name == other.name
-                and self.prices == other.prices
-                and self.labels == other.labels
-                and self.dish_type == other.dish_type
-            )
-        return False
-
-    def to_json_obj(self):
+    def to_json_obj(self) -> Dict[str, Any]:
         return {
             "name": self.name,
             "prices": self.prices.to_json_obj(),
@@ -598,65 +486,47 @@ class Dish:
             "dish_type": self.dish_type,
         }
 
-    def __hash__(self) -> int:
-        # https://stackoverflow.com/questions/4005318/how-to-implement-a-good-hash-function-in-python
-        return (hash(self.name) << 1) ^ hash(self.prices) ^ hash(frozenset(self.labels)) ^ hash(self.dish_type)
 
-
+@dataclass
 class Menu:
     menu_date: datetime.date
     dishes: List[Dish]
 
-    def __init__(self, menu_date: datetime.date, dishes: List[Dish]):
-        self.menu_date = menu_date
-        self.dishes = dishes
+    def __repr__(self) -> str:
+        return f"{self.menu_date}: {self.dishes}"
 
-    def __repr__(self):
-        return str(self.menu_date) + ": " + str(self.dishes)
-
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         if isinstance(other, self.__class__):
-            dishes_equal = set(self.dishes) == set(other.dishes)
-            date_equal = self.menu_date == other.menu_date
-            return dishes_equal and date_equal
+            return self.menu_date == other.menu_date and set(self.dishes) == set(other.dishes)
         return False
 
-    def remove_duplicates(self):
-        unique: List[Dish] = []
-        seen: Set[Dish] = set()
+    def remove_duplicates(self) -> None:
+        self.dishes = list(dict.fromkeys(self.dishes))
 
-        for dish in self.dishes:
-            if dish not in seen:
-                unique.append(dish)
-                seen.add(dish)
-
-        self.dishes = unique
+    def to_json_obj(self) -> Dict[str, Any]:
+        return {
+            "date": str(self.menu_date),
+            "dishes": [dish.to_json_obj() for dish in self.dishes],
+        }
 
 
+@dataclass
 class Week:
     calendar_week: int
     year: int
     days: List[Menu]
 
-    def __init__(self, calendar_week: int, year: int, days: List[Menu]):
-        self.calendar_week = calendar_week
-        self.year = year
-        self.days = days
-
-    def __repr__(self):
+    def __repr__(self) -> str:
         week_str = f"Week {self.year}-{self.calendar_week}"
         for day in self.days:
             week_str += f"\n {day}"
         return week_str
 
-    def to_json_obj(self):
+    def to_json_obj(self) -> Dict[str, Any]:
         return {
             "number": self.calendar_week,
             "year": self.year,
-            "days": [
-                {"date": str(menu.menu_date), "dishes": [dish.to_json_obj() for dish in menu.dishes]}
-                for menu in self.days
-            ],
+            "days": [menu.to_json_obj() for menu in self.days],
         }
 
     @staticmethod
@@ -673,10 +543,5 @@ class Week:
 
     @staticmethod
     def get_non_weekend_days_for_calendar_week(year: int, calendar_week: int) -> List[datetime.date]:
-        days = []
-
         start_date = datetime.date.fromisocalendar(year, calendar_week, 1)
-        for _ in range(5):
-            days += [start_date]
-            start_date += datetime.timedelta(days=1)
-        return days
+        return [start_date + datetime.timedelta(days=offset) for offset in range(5)]

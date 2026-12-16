@@ -34,11 +34,7 @@ wait # Wait for all processes to finish
 # Combine all combined.json files to one all.json file:
 uv run scripts/combine.py
 
-# do not translate outdated all_refs.json
 uv run src/translate.py "$OUT_DIR" "$OUT_DIR/en" EN-US
-# Remove all dishes which are older than one day
-# and reorganize them in a more efficient format:
-uv run scripts/reformat.py
 
 openmensa_list=("fmi-bistro" )
 

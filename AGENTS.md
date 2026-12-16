@@ -19,8 +19,8 @@ There are **two distinct branches**:
 - `src/translate.py` — DeepL batch translation (`DE` → `EN-US`) with JSON cache (`en/translations.json`).
 - `src/openmensa.py` — OpenMensa XML feed generator (used for `fmi-bistro`).
 - `src/enum_json_creator.py` — Exports `enums/canteens.json`, `enums/labels.json`, `enums/languages.json`.
-- `scripts/parse.sh` — Full publish pipeline (parallel canteen parsing, `combine.py`, `translate.py`, `reformat.py`, OpenMensa, enum JSONs).
-- `scripts/combine.py` / `scripts/reformat.py` — Generates `all.json` and deprecated German-only `all_ref.json`.
+- `scripts/parse.sh` — Full publish pipeline (parallel canteen parsing, `combine.py`, `translate.py`, OpenMensa, enum JSONs).
+- `scripts/combine.py` — Generates `all.json`.
 - `src/test/` — `pytest` suite with `syrupy` JSON snapshots (`src/test/__snapshots__/`).
 - `openapi.yml` — OpenAPI specification (deployed to Swagger docs via `.github/workflows/swagger.yml`).
 
@@ -55,7 +55,7 @@ System packages required for full parsing/builds on Linux: `poppler-utils` (`/us
 
 ## Conventions & Important Details
 
-- **Maintain v2 API compatibility**: Do not introduce breaking schema changes to published JSON endpoints (`<canteen>/<year>/<week>.json`, `<canteen>/combined/combined.json`, `all.json`, `canteens.json`, `enums/*.json`). `all_ref.json` is deprecated and intentionally German-only.
+- **Maintain v2 API compatibility**: Do not introduce breaking schema changes to published JSON endpoints (`<canteen>/<year>/<week>.json`, `<canteen>/combined/combined.json`, `all.json`, `canteens.json`, `enums/*.json`).
 - **Adding a canteen**:
   1. Add the enum entry to `Canteen` in `src/entities.py` (follow existing naming like `MENSA_*`, `STUBISTRO_*`, `STUCAFE_*`; `canteen_id` is auto-derived as lowercase hyphenated enum name).
   2. Register it in the corresponding `MenuParser.canteens` set in `src/menu_parser.py`.

@@ -16,8 +16,9 @@ function Controls() {
         view: function () {
             return m("div", {class: "mb-3"}, [
                 m("div", {class: "is-flex is-flex-wrap-wrap is-justify-content-space-between is-column-gap-4"}, [
-                    m("div", {class: "is-flex-grow-1 is-flex-basis-half mb-4"}, m(LocationSelection)),
+                    m("div", {class: "is-flex-grow-1 mb-4"}, m(LocationSelection)),
                     m("div", {class: "is-flex-grow-1 mb-4"}, m(DateSelection)),
+                    m("div", {class: "mb-4"}, m(LanguageSelection)),
                 ]),
                 m(OpeningHours),
                 m(QueueStatus),
@@ -43,9 +44,7 @@ const root = document.getElementById("app");
 const defaultCanteen = "mensa-garching"; // since canteens.json is loaded asynchronously, hard code default canteen
 m.route(root, `/${defaultLanguage}/${defaultCanteen}`, {"/:language/:mensa/:date": App, "/:language/:mensa": App});
 
-// mount language components
-m.mount(document.getElementById("language-select"), LanguageSelection);
+// mount translated static elements
 m.mount(document.getElementById("subtitle"), Translate("subtitle"));
 m.mount(document.getElementById("frontend-link"), Translate("frontend-link"));
-m.mount(document.getElementById("important"), Translate("important"));
-m.mount(document.getElementById("disclaimer"), Translate("disclaimer"));
+m.mount(document.getElementById("swagger-docs"), Translate("swagger-docs"));

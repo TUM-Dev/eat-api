@@ -4,9 +4,10 @@ import os
 import sys
 from typing import Dict, Optional
 
-from eat_api import cli, enum_json_creator, menu_parser
+from eat_api import cli, enum_json_creator
 from eat_api.entities import Canteen, Week
 from eat_api.openmensa import openmensa
+from eat_api.parsers import MenuParser
 from eat_api.utils import util
 
 JSON_VERSION: str = "3.0"
@@ -16,19 +17,8 @@ Should be incremented as soon as the JSON output format changed in any way, shap
 """
 
 
-def get_menu_parsing_strategy(canteen: Canteen) -> Optional[menu_parser.MenuParser]:
-    parsers = {
-        menu_parser.StudentenwerkMenuParser,
-        menu_parser.FMIBistroMenuParser,
-        menu_parser.MedizinerMensaMenuParser,
-        menu_parser.StraubingMensaMenuParser,
-        menu_parser.MensaBildungscampusHeilbronnParser,
-    }
-    # set parsing strategy based on canteen
-    for parser in parsers:
-        if canteen in parser.canteens:
-            return parser()
-    return None
+def get_menu_parsing_strategy(canteen: Canteen) -> Optional[MenuParser]:
+    return MenuParser.for_canteen(canteen)
 
 
 def jsonify(weeks: Dict[tuple[int, int], Week], directory: str, canteen: Canteen, combine_dishes: bool) -> None:

@@ -1,4 +1,4 @@
-FROM python:3.14.7
+FROM python:3.15.3
 
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends \

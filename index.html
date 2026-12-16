@@ -16,17 +16,14 @@
 <body>
 <div id="wrapper">
     <section class="hero is-link">
-        <div class="hero-body">
+        <div class="hero-body py-4">
             <div class="container">
-                <h1 class="title">
-                    eat-api
-                    <span class="is-pulled-right">
-                        <div id="language-select"></div>
-                    </span>
-                </h1>
-                <h2 class="subtitle" id="subtitle"></h2>
-                <div class="mt-4">
-                    <a class="button is-light" href="https://menu.tum.sexy" target="_blank" rel="noopener noreferrer">
+                <div class="is-flex is-flex-wrap-wrap is-justify-content-space-between is-align-items-center hero-header">
+                    <div>
+                        <h1 class="title is-4 mb-1">eat-api</h1>
+                        <p class="subtitle is-6 mt-0 mb-0" id="subtitle"></p>
+                    </div>
+                    <a class="button is-light is-small" href="https://menu.tum.sexy" target="_blank" rel="noopener noreferrer">
                         <span id="frontend-link"></span>
                         <span class="icon is-small ml-1">
                             <i class="fa fa-external-link" aria-hidden="true"></i>
@@ -36,14 +33,24 @@
             </div>
         </div>
     </section>
-    <section class="section">
+    <section class="section py-5">
         <div class="container">
             <div id="app"></div>
         </div>
     </section>
 </div>
-<footer class="notification is-warning has-text-centered mb-0">
-    <b id="important"></b> <span id="disclaimer"></span> <a href="https://github.com/TUM-Dev/eat-api">README</a>.
+<footer class="footer py-4">
+    <div class="content has-text-centered is-size-6">
+        <a href="docs/">
+            <span class="icon is-small"><i class="fa fa-book" aria-hidden="true"></i></span>
+            <span id="swagger-docs"></span>
+        </a>
+        <span class="mx-2">&middot;</span>
+        <a href="https://github.com/TUM-Dev/eat-api" target="_blank" rel="noopener noreferrer">
+            <span class="icon is-small"><i class="fa fa-github" aria-hidden="true"></i></span>
+            <span>GitHub</span>
+        </a>
+    </div>
 </footer>
 <script src="js/app.js" type="module"></script>
 </body>

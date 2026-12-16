@@ -629,23 +629,15 @@ class Week:
         }
 
     @staticmethod
-    def to_weeks(menus: Dict[datetime.date, Menu]) -> Dict[int, Week]:
-        weeks: Dict[int, Week] = {}
-        if menus:
-            for menu in menus.values():
-                menu_date = menu.menu_date
-                # get calendar week
-                calendar_week = menu_date.isocalendar()[1]
-                # get year of the calendar week. watch out that for instance jan 01 can still be in week 52 of the
-                # previous year
-                year_of_calendar_week = (
-                    menu_date.year - 1 if calendar_week == 52 and menu_date.month == 1 else menu_date.year
-                )
-
-                # append menus to respective week
-                week: Week = weeks.get(calendar_week, Week(calendar_week, year_of_calendar_week, []))
-                week.days.append(menu)
-                weeks[calendar_week] = week
+    def to_weeks(menus: Dict[datetime.date, Menu]) -> Dict[Tuple[int, int], Week]:
+        """Group menus by ISO year and week, which can span two calendar years."""
+        weeks: Dict[Tuple[int, int], Week] = {}
+        for menu in menus.values():
+            year, number, _ = menu.menu_date.isocalendar()
+            key = (year, number)
+            if key not in weeks:
+                weeks[key] = Week(number, year, [])
+            weeks[key].days.append(menu)
         return weeks
 
     @staticmethod

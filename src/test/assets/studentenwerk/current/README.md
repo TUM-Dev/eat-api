@@ -10,6 +10,10 @@ Source: https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speisepl
 - stucafe-akademie-weihenstephan: 456
 - stucafe-weihenstephan-maximus: 454
 - mensa-ottobrunn: 433
+- stucafe-arcisstr: 522 (retrieved on 2026-12-16)
 
 Ottobrunn's address, map coordinates and opening hours are from:
 https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/standorte-und-oeffnungszeiten/ottobrunn/
+
+StuCafé Arcisstraße (Audimax) address, map coordinates and opening hours are from:
+https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/standorte-und-oeffnungszeiten/muenchen/

@@ -51,6 +51,29 @@ def test_current_studentenwerk_sources(canteen, url_id, dish_count, first_dish):
     assert Label.GLUTEN in dishes[0].labels
 
 
+def test_stucafe_arcisstr_source():
+    canteen = Canteen.STUCAFE_ARCISSTR
+    parser = get_menu_parsing_strategy(canteen)
+    assert isinstance(parser, StudentenwerkMenuParser)
+    assert canteen.url_id == 522
+    content = (ASSETS / "stucafe-arcisstr.html").read_bytes()
+    with patch("menu_parser.requests.get", return_value=response(content)) as get:
+        menus = parser.parse(canteen)
+    get.assert_called_once_with(
+        "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_522_-de.html",
+        timeout=10.0,
+    )
+    assert list(menus) == [datetime.date(2026, 12, 16)]
+    dishes = menus[datetime.date(2026, 12, 16)].dishes
+    assert len(dishes) == 3
+    assert dishes[0].name == "Kichererbsencurry mit Gemüse und Chili"
+    assert dishes[0].dish_type == "Wok"
+    assert Label.VEGAN in dishes[0].labels
+    assert dishes[1].name == "Crunchy Chicken Burger mit Gouda"
+    assert dishes[1].dish_type == "Burger"
+    assert Label.MEAT in dishes[1].labels
+
+
 @pytest.mark.parametrize(
     "markers,expected",
     [

@@ -77,6 +77,7 @@ class StudentenwerkMenuParser(MenuParser):
         Canteen.STUBISTRO_MARTINSRIED,
         Canteen.STUCAFE_ADALBERTSTR,
         Canteen.STUCAFE_AKADEMIE_WEIHENSTEPHAN,
+        Canteen.STUCAFE_ARCISSTR,
         Canteen.STUCAFE_WEIHENSTEPHAN_MAXIMUS,
         Canteen.STUCAFE_BOLTZMANNSTR,
         Canteen.STUCAFE_CONNOLLYSTR,

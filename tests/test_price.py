@@ -7,7 +7,7 @@ from pyopenmensa.feed import LazyBuilder
 
 from eat_api import openmensa
 from eat_api.entities import Canteen, Dish, Price, Prices
-from eat_api.menu_parser import FMIBistroMenuParser, StudentenwerkMenuParser
+from eat_api.parsers import FMIBistroMenuParser, StudentenwerkMenuParser
 from eat_api.utils import file_util
 
 

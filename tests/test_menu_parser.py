@@ -11,7 +11,7 @@ from syrupy.extensions.json import JSONSnapshotExtension
 
 from eat_api import main
 from eat_api.entities import Canteen, Menu, Week
-from eat_api.menu_parser import (
+from eat_api.parsers import (
     FMIBistroMenuParser,
     MedizinerMensaMenuParser,
     MenuParser,

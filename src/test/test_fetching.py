@@ -51,6 +51,19 @@ def test_current_studentenwerk_sources(canteen, url_id, dish_count, first_dish):
     assert Label.GLUTEN in dishes[0].labels
 
 
+@pytest.mark.parametrize(
+    "markers,expected",
+    [
+        ("Sc", {Label.SHELL_FRUITS}),
+        ("Kr", {Label.SHELLFISH}),
+        ("Sc,ScM", {Label.SHELL_FRUITS, Label.ALMONDS}),
+        ("Sc,Kr", {Label.SHELL_FRUITS, Label.SHELLFISH}),
+    ],
+)
+def test_studentenwerk_distinguishes_tree_nuts_and_shellfish(markers, expected):
+    assert StudentenwerkMenuParser._parse_label(markers) == expected
+
+
 def test_dishes_keep_their_own_labels_with_missing_attributes_and_nested_titles():
     tree = html.fromstring(
         """<div class="c-schedule__item extra">

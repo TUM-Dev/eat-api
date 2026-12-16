@@ -147,7 +147,7 @@ class StudentenwerkMenuParser(MenuParser):
         "Kr": {Label.SHELLFISH},
         "Lu": {Label.LUPIN},
         "Mi": {Label.MILK, Label.LACTOSE},
-        "Sc": {Label.SHELLFISH},
+        "Sc": {Label.SHELL_FRUITS},
         "ScM": {Label.ALMONDS},
         "ScH": {Label.HAZELNUTS},
         "ScW": {Label.WALNUTS},

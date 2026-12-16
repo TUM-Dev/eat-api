@@ -9,16 +9,16 @@ import pytest
 from lxml import html  # nosec: https://github.com/TUM-Dev/eat-api/issues/19
 from syrupy.extensions.json import JSONSnapshotExtension
 
-from src import main
-from src.entities import Canteen, Menu, Week
-from src.menu_parser import (
+from eat_api import main
+from eat_api.entities import Canteen, Menu, Week
+from eat_api.menu_parser import (
     FMIBistroMenuParser,
     MedizinerMensaMenuParser,
     MenuParser,
     StraubingMensaMenuParser,
     StudentenwerkMenuParser,
 )
-from src.utils import file_util, json_util
+from eat_api.utils import file_util, json_util
 
 
 @pytest.fixture
@@ -35,7 +35,7 @@ def test_get_date():
 class TestStudentenwerkMenuParser:
     studentenwerk_menu_parser = StudentenwerkMenuParser()
 
-    base_path_canteen = "src/test/assets/studentenwerk/{canteen}"
+    base_path_canteen = "tests/assets/studentenwerk/{canteen}"
 
     test_dates = [
         date(2024, 7, 29),
@@ -125,7 +125,7 @@ class TestFMIBistroParser:
     bistro_parser = FMIBistroMenuParser()
 
     def test_fmi_bistro(self, snapshot_json):
-        for_generation_path = "src/test/assets/fmi/for-generation/calendar_week_2023_{calendar_week}.txt"
+        for_generation_path = "tests/assets/fmi/for-generation/calendar_week_2023_{calendar_week}.txt"
         menus = {}
         for calendar_week in range(21, 23):
             text = file_util.load_txt(for_generation_path.format(calendar_week=calendar_week))
@@ -147,7 +147,7 @@ class TestMedizinerMensaParser:
         # parse the menu
         for calendar_week in [44, 47]:
             for_generation = file_util.load_txt(
-                f"src/test/assets/mediziner-mensa/for-generation/week_2018_{calendar_week}.txt",
+                f"tests/assets/mediziner-mensa/for-generation/week_2018_{calendar_week}.txt",
             )
             menus = self.mediziner_mensa_parser.get_menus(
                 for_generation,
@@ -173,7 +173,7 @@ class TestStraubingMensaMenuParser:
 
     def test_straubing_mensa(self, snapshot_json):
         for calendar_week in [16, 17]:
-            with open(f"src/test/assets/straubing/for-generation/{calendar_week}.csv", encoding="cp1252") as f:
+            with open(f"tests/assets/straubing/for-generation/{calendar_week}.csv", encoding="cp1252") as f:
                 for_generation = f.read()
 
             rows = self.straubing_mensa_parser.parse_csv(for_generation)

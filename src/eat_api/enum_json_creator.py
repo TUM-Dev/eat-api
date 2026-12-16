@@ -4,8 +4,8 @@ import sys
 from enum import Enum
 from typing import List, Type
 
-import entities
-from utils import file_util
+from eat_api import entities
+from eat_api.utils import file_util
 
 
 def enum_to_api_representation_dict(api_representables: List[Type[entities.ApiRepresentable]]) -> str:

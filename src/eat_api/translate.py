@@ -8,7 +8,7 @@ import sys
 
 import deepl
 
-from utils.file_util import load_json
+from eat_api.utils.file_util import load_json
 
 
 class Translator:

@@ -15,8 +15,8 @@ from warnings import warn
 import requests  # type: ignore
 from lxml import etree, html
 
-from entities import Canteen, Dish, Label, Menu, Price, Prices, Week
-from utils import util
+from eat_api.entities import Canteen, Dish, Label, Menu, Price, Prices, Week
+from eat_api.utils import util
 
 
 class ParsingError(Exception):

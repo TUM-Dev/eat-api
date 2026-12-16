@@ -1,8 +1,8 @@
 import json
 import sys
 
-import main
-from entities import Canteen
+from eat_api import main
+from eat_api.entities import Canteen
 
 
 def test_print_canteens_writes_json_to_stdout(monkeypatch, capsys):

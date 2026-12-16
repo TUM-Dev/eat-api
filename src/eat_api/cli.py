@@ -2,7 +2,7 @@
 
 import argparse
 
-from entities import Canteen
+from eat_api.entities import Canteen
 
 
 def parse_cli_args():

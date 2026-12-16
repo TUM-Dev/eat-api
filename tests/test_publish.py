@@ -4,7 +4,7 @@ from unittest.mock import patch
 import pytest
 import requests
 
-import main
+from eat_api import main
 
 
 @pytest.mark.parametrize("output", [["-j", "dist", "-c"], ["--openmensa", "dist"]])
@@ -15,7 +15,7 @@ def test_failed_fetch_preserves_previous_output(monkeypatch, tmp_path, output):
     combined.parent.mkdir(parents=True)
     combined.write_text("previous menu")
     with (
-        patch("menu_parser.requests.get", side_effect=requests.HTTPError("503")),
+        patch("eat_api.menu_parser.requests.get", side_effect=requests.HTTPError("503")),
         pytest.warns(UserWarning, match="Could not fetch menu"),
         pytest.raises(SystemExit, match="mensa-garching"),
     ):

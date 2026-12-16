@@ -2,7 +2,7 @@
 
 set -e
 
-CANTEEN_LIST=$(uv run src/main.py --canteen-ids)
+CANTEEN_LIST=$(uv run eat-api --canteen-ids)
 DESTINATION="${OUT_DIR:-dist}"
 # Only combine fresh menus. Leave previous files intact when a fetch fails.
 OUT_DIR=$(mktemp -d)
@@ -17,7 +17,7 @@ fi
 
 parse(){
     echo "Parsing menus for $1..."
-    if uv run src/main.py -p "$1" -j "$OUT_DIR/$1" -c; then
+    if uv run eat-api -p "$1" -j "$OUT_DIR/$1" -c; then
         echo "Parsing menus for $1 done."
     else
         echo "Skipping unavailable menu for $1" >&2
@@ -34,13 +34,13 @@ wait # Wait for all processes to finish
 # Combine all combined.json files to one all.json file:
 uv run scripts/combine.py
 
-uv run src/translate.py "$OUT_DIR" "$OUT_DIR/en" EN-US
+uv run python -m eat_api.translate "$OUT_DIR" "$OUT_DIR/en" EN-US
 
 openmensa_list=("fmi-bistro" )
 
 for CANTEEN in "${openmensa_list[@]}"; do
     echo "Parsing openmensa menus for: " "$CANTEEN"
-    if ! uv run src/main.py -p "$CANTEEN" --openmensa "$OUT_DIR/$CANTEEN"; then
+    if ! uv run eat-api -p "$CANTEEN" --openmensa "$OUT_DIR/$CANTEEN"; then
         echo "Skipping unavailable OpenMensa feed for $CANTEEN" >&2
     fi
 done
@@ -48,7 +48,7 @@ done
 ENUM_JSON_PATH="$OUT_DIR/enums"
 mkdir -p "$ENUM_JSON_PATH"
 echo "Creating Canteen-, Language- and Label-Enum"
-uv run ./src/enum_json_creator.py "$ENUM_JSON_PATH"
+uv run python -m eat_api.enum_json_creator "$ENUM_JSON_PATH"
 
 # Copy canteens.json in the output directory (for backwards compatibility):
 echo "Copying canteens..."

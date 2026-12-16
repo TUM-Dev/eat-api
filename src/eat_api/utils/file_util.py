@@ -4,7 +4,7 @@ from os import PathLike
 
 from lxml import html  # nosec: https://github.com/TUM-Dev/eat-api/issues/19
 
-from utils import json_util
+from eat_api.utils import json_util
 
 
 def load_html(path: str) -> html.Element:

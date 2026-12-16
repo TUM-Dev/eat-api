@@ -5,10 +5,10 @@ import pytest
 from lxml import html  # nosec: https://github.com/TUM-Dev/eat-api/issues/19
 from pyopenmensa.feed import LazyBuilder
 
-import openmensa
-from entities import Canteen, Dish, Price, Prices
-from menu_parser import FMIBistroMenuParser, StudentenwerkMenuParser
-from utils import file_util
+from eat_api import openmensa
+from eat_api.entities import Canteen, Dish, Price, Prices
+from eat_api.menu_parser import FMIBistroMenuParser, StudentenwerkMenuParser
+from eat_api.utils import file_util
 
 
 class TestPricePrecision:
@@ -120,7 +120,7 @@ class TestPricePrecision:
         assert Price(cents).base_price == expected_cents / 100
 
     def test_fmi_bistro_guest_surcharge_has_no_float_artifact(self) -> None:
-        text = file_util.load_txt("src/test/assets/fmi/for-generation/calendar_week_2023_21.txt")
+        text = file_util.load_txt("tests/assets/fmi/for-generation/calendar_week_2023_21.txt")
         # 4.6 + 0.8 == 5.3999999999999995 in IEEE 754 binary floating point
         modified_text = text.replace("6,50 €", "4,60 €", 1)
         menus = FMIBistroMenuParser().get_menus(modified_text, 2023, 21)

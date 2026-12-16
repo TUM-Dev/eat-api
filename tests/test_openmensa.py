@@ -2,8 +2,8 @@ from datetime import date
 
 from pyopenmensa.feed import LazyBuilder
 
-from src import openmensa
-from src.entities import Dish, Label, Menu, Price, Prices, Week
+from eat_api import openmensa
+from eat_api.entities import Dish, Label, Menu, Price, Prices, Week
 
 
 def test_should_add_dish_to_canteen():

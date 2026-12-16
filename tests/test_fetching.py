@@ -8,9 +8,9 @@ import pytest
 import requests
 from lxml import html
 
-from entities import Canteen, Label
-from main import get_menu_parsing_strategy
-from menu_parser import FMIBistroMenuParser, ParsingError, StudentenwerkMenuParser
+from eat_api.entities import Canteen, Label
+from eat_api.main import get_menu_parsing_strategy
+from eat_api.menu_parser import FMIBistroMenuParser, ParsingError, StudentenwerkMenuParser
 
 ASSETS = Path(__file__).parent / "assets" / "studentenwerk" / "current"
 CANTEENS = [
@@ -38,7 +38,7 @@ def test_current_studentenwerk_sources(canteen, url_id, dish_count, first_dish):
     assert isinstance(parser, StudentenwerkMenuParser)
     assert canteen.url_id == url_id
     content = (ASSETS / f"{canteen.canteen_id}.html").read_bytes()
-    with patch("menu_parser.requests.get", return_value=response(content)) as get:
+    with patch("eat_api.menu_parser.requests.get", return_value=response(content)) as get:
         menus = parser.parse(canteen)
     get.assert_called_once_with(
         f"https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_{url_id}_-de.html",
@@ -57,7 +57,7 @@ def test_stucafe_arcisstr_source():
     assert isinstance(parser, StudentenwerkMenuParser)
     assert canteen.url_id == 522
     content = (ASSETS / "stucafe-arcisstr.html").read_bytes()
-    with patch("menu_parser.requests.get", return_value=response(content)) as get:
+    with patch("eat_api.menu_parser.requests.get", return_value=response(content)) as get:
         menus = parser.parse(canteen)
     get.assert_called_once_with(
         "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_522_-de.html",
@@ -116,7 +116,7 @@ def test_parsing_keeps_days_after_invalid_date_without_mixing_days():
     broken = '<div class="extra c-schedule__item"><div class="c-schedule__header"><strong>closed</strong></div></div>'
     content = f"<html><body>{first}{broken}{last}</body></html>".encode()
     with (
-        patch("menu_parser.requests.get", return_value=response(content)),
+        patch("eat_api.menu_parser.requests.get", return_value=response(content)),
         pytest.warns(UserWarning, match="Problematic date: closed"),
     ):
         menus = StudentenwerkMenuParser().parse(Canteen.STUCAFE_AKADEMIE_WEIHENSTEPHAN)
@@ -132,7 +132,7 @@ def test_missing_date_is_skipped():
 
 def test_studentenwerk_timeout_is_reported():
     with (
-        patch("menu_parser.requests.get", side_effect=requests.Timeout("timed out")),
+        patch("eat_api.menu_parser.requests.get", side_effect=requests.Timeout("timed out")),
         pytest.warns(UserWarning, match="Could not fetch menu for mensa-martinsried"),
     ):
         assert not StudentenwerkMenuParser().parse(Canteen.MENSA_MARTINSRIED)
@@ -140,7 +140,7 @@ def test_studentenwerk_timeout_is_reported():
 
 def test_empty_studentenwerk_page_is_reported():
     with (
-        patch("menu_parser.requests.get", return_value=response(b"<html><body>No menu</body></html>")),
+        patch("eat_api.menu_parser.requests.get", return_value=response(b"<html><body>No menu</body></html>")),
         pytest.warns(UserWarning, match="No daily menus found"),
     ):
         assert not StudentenwerkMenuParser().parse(Canteen.MENSA_PASING)
@@ -180,13 +180,13 @@ def test_fmi_uses_published_links_across_iso_year_boundary():
         return 0
 
     today = datetime.date(2026, 12, 28)
-    with patch("menu_parser.datetime.date") as date_class:
+    with patch("eat_api.menu_parser.datetime.date") as date_class:
         date_class.today.return_value = today
         with (
             patch(
-                "menu_parser.requests.get", side_effect=[page, response(b"%PDF-test"), response(b"%PDF-test")]
+                "eat_api.menu_parser.requests.get", side_effect=[page, response(b"%PDF-test"), response(b"%PDF-test")]
             ) as get,
-            patch("menu_parser.call", side_effect=convert_pdf),
+            patch("eat_api.menu_parser.call", side_effect=convert_pdf),
             patch.object(parser, "get_menus", side_effect=parsed) as parse,
         ):
             menus = parser.parse(Canteen.FMI_BISTRO)
@@ -203,7 +203,7 @@ def test_missing_fmi_source_is_reported_without_inventing_menus():
     parser = FMIBistroMenuParser()
     with (
         patch(
-            "menu_parser.requests.get",
+            "eat_api.menu_parser.requests.get",
             side_effect=[response(b"<html/>"), requests.HTTPError("404"), requests.Timeout()],
         ),
         pytest.warns(UserWarning, match="FMI menu unavailable") as warnings,
@@ -217,9 +217,10 @@ def test_fmi_invalid_pdf_or_conversion_is_reported(conversion_result):
     parser = FMIBistroMenuParser()
     with (
         patch(
-            "menu_parser.requests.get", side_effect=[response(b"<html/>"), response(b"%PDF-test"), response(b"HTML")]
+            "eat_api.menu_parser.requests.get",
+            side_effect=[response(b"<html/>"), response(b"%PDF-test"), response(b"HTML")],
         ),
-        patch("menu_parser.call", return_value=conversion_result),
+        patch("eat_api.menu_parser.call", return_value=conversion_result),
         patch.object(parser, "get_menus", side_effect=ParsingError("Unexpected layout")),
         pytest.warns(UserWarning, match="FMI menu unavailable") as warnings,
     ):

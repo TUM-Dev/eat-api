@@ -8,7 +8,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from enum import Enum
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from utils import json_util
+from eat_api.utils import json_util
 
 
 class ApiRepresentable:

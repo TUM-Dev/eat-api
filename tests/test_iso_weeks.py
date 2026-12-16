@@ -1,8 +1,8 @@
 import json
 from datetime import date
 
-import main
-from entities import Canteen, Menu, Week
+from eat_api import main
+from eat_api.entities import Canteen, Menu, Week
 
 
 def test_weekly_files_use_iso_year_and_week(tmp_path):

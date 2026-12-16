@@ -4,9 +4,9 @@ import tempfile
 import pytest
 from syrupy.extensions.json import JSONSnapshotExtension
 
-from src.entities import Canteen
-from src.translate import Translator, translate_days, translate_file
-from src.utils.file_util import load_ordered_json
+from eat_api.entities import Canteen
+from eat_api.translate import Translator, translate_days, translate_file
+from eat_api.utils.file_util import load_ordered_json
 
 
 class FakeTranslator:
@@ -29,7 +29,7 @@ def snapshot_json(snapshot):
 
 
 class TestTranslate:
-    base_path = pathlib.Path("src/test/assets/studentenwerk") / Canteen.MENSA_GARCHING.canteen_id
+    base_path = pathlib.Path("tests/assets/studentenwerk") / Canteen.MENSA_GARCHING.canteen_id
 
     def test_week(self, snapshot_json):
         input_file = self.base_path / "for-translation/week_31.json"

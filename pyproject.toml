@@ -1,6 +1,10 @@
+[build-system]
+requires = ["uv_build>=0.6,<1"]
+build-backend = "uv_build"
+
 [project]
 name = "eat-api"
-version = "0.1.0"
+version = "3.0.0"
 description = "Simple API for some (student) food places in Munich."
 authors = [{ name = "TUM-Dev" }]
 license = "MIT"
@@ -12,6 +16,9 @@ dependencies = [
     "requests~=2.33",
     "deepl>=1.28,<3.0",
 ]
+
+[project.scripts]
+eat-api = "eat_api.main:main"
 
 [dependency-groups]
 dev = [
@@ -40,8 +47,8 @@ no_implicit_reexport = true
 strict_equality = true
 pretty = true
 
-[tool.pytest]
-ini_options = { pythonpath = "src" }
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
@@ -80,4 +87,4 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"src/test/**" = ["S101"]  # allow asserts in tests
+"tests/**" = ["S101"]  # allow asserts in tests

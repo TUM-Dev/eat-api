@@ -4,12 +4,10 @@ import os
 import sys
 from typing import Dict, Optional
 
-import cli
-import enum_json_creator
-import menu_parser
-from entities import Canteen, Week
-from openmensa import openmensa
-from utils import util
+from eat_api import cli, enum_json_creator, menu_parser
+from eat_api.entities import Canteen, Week
+from eat_api.openmensa import openmensa
+from eat_api.utils import util
 
 JSON_VERSION: str = "3.0"
 """

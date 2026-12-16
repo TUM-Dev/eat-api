@@ -1,7 +1,7 @@
 files: ^js/|css/styles.css|index.html|.github/|.pre-commit-config.yaml # only website specific files
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-yaml
       - id: check-json
@@ -11,6 +11,6 @@ repos:
       - id: mixed-line-ending
         args: [--fix=lf]
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: ''  # Use the sha / tag you want to point at
+    rev: v8.56.0
     hooks:
       - id: eslint

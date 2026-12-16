@@ -360,6 +360,7 @@ class StudentenwerkMenuParser(MenuParser):
 
 class FMIBistroMenuParser(MenuParser):
     url = "https://www.wilhelm-gastronomie.de/.cm4all/mediadb/Speiseplan_Garching_KW{calendar_week}_{year}.pdf"
+    GUEST_SURCHARGE_CENTS = 80
 
     canteens = {Canteen.FMI_BISTRO}
 
@@ -476,8 +477,12 @@ class FMIBistroMenuParser(MenuParser):
                     if label_str_and_price_optional is None:
                         # no menu for that day
                         break
-                    label_str, price = label_str_and_price_optional
-                    dish_prices = Prices(Price(price), Price(price), Price(price + 0.8))
+                    label_str, price_cents = label_str_and_price_optional
+                    dish_prices = Prices(
+                        Price.from_cents(price_cents),
+                        Price.from_cents(price_cents),
+                        Price.from_cents(price_cents + self.GUEST_SURCHARGE_CENTS),
+                    )
                     labels = FMIBistroMenuParser._parse_label(label_str)
 
                     # merge title lines and replace subsequent whitespaces with single " "
@@ -523,7 +528,7 @@ class FMIBistroMenuParser(MenuParser):
             lines += [line[13:]]
         return lines, menu_end, menu_start
 
-    def __get_label_str_and_price(self, column_index: int, line: str) -> Optional[Tuple[str, float]]:
+    def __get_label_str_and_price(self, column_index: int, line: str) -> Optional[Tuple[str, int]]:
         # match labels or prices
         estimated_column_length = int(len(line) / 5)
         estimated_column_begin = column_index * estimated_column_length
@@ -536,7 +541,7 @@ class FMIBistroMenuParser(MenuParser):
             )[0]
         except IndexError:
             return None
-        price = float(price_str.replace(",", "."))
+        price_cents = Price.parse_cents(price_str)
         try:
             labels_str = re.findall(
                 r"[A-Za-z](?:,[A-Za-z]+)*",
@@ -544,7 +549,7 @@ class FMIBistroMenuParser(MenuParser):
             )[0]
         except IndexError:
             labels_str = ""
-        return labels_str, price
+        return labels_str, price_cents
 
 
 class MedizinerMensaMenuParser(MenuParser):
@@ -605,7 +610,7 @@ class MedizinerMensaMenuParser(MenuParser):
         dish_price = Prices()
         for match in re.findall(self.price_regex, dish_str):
             if len(match) > 0:
-                dish_price = Prices(Price(float(match[0].replace("€", "").replace(",", ".").strip())))
+                dish_price = Prices(Price.from_cents(Price.parse_cents(match[0])))
         dish_str = re.sub(self.price_regex, "", dish_str)
 
         return Dish(dish_str, dish_price, labels, "Tagesgericht")
@@ -861,9 +866,9 @@ class StraubingMensaMenuParser(MenuParser):
 
         # prices are given as string with , instead of . as separator
         prices = Prices(
-            Price(float(data[6].replace(",", "."))),
-            Price(float(data[7].replace(",", "."))),
-            Price(float(data[8].replace(",", "."))),
+            Price.from_cents(Price.parse_cents(data[6])),
+            Price.from_cents(Price.parse_cents(data[7])),
+            Price.from_cents(Price.parse_cents(data[8])),
         )
         dish_type = data[2]
 

@@ -4,10 +4,20 @@
 from __future__ import annotations
 
 import datetime
+from decimal import ROUND_HALF_UP, Decimal
 from enum import Enum
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from utils import json_util
+
+
+def _normalize_euro_amount(value: Optional[float]) -> Optional[float]:
+    if value is None:
+        return None
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    cents = int((Decimal(str(value)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    return cents / 100
 
 
 class ApiRepresentable:
@@ -16,8 +26,8 @@ class ApiRepresentable:
 
 
 class Price:
-    base_price: Optional[float]
-    price_per_unit: Optional[float]
+    _base_price: Optional[float]
+    _price_per_unit: Optional[float]
     unit: Optional[str]
 
     def __init__(
@@ -29,6 +39,40 @@ class Price:
         self.base_price = base_price
         self.price_per_unit = price_per_unit
         self.unit = unit
+
+    @property
+    def base_price(self) -> Optional[float]:
+        return self._base_price
+
+    @base_price.setter
+    def base_price(self, value: Optional[float]) -> None:
+        self._base_price = _normalize_euro_amount(value)
+
+    @property
+    def price_per_unit(self) -> Optional[float]:
+        return self._price_per_unit
+
+    @price_per_unit.setter
+    def price_per_unit(self, value: Optional[float]) -> None:
+        self._price_per_unit = _normalize_euro_amount(value)
+
+    @staticmethod
+    def parse_cents(price_str: str) -> int:
+        normalized = price_str.replace("€", "").replace(",", ".").strip()
+        return int((Decimal(normalized) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+    @classmethod
+    def from_cents(
+        cls,
+        base_price_cents: Optional[int] = None,
+        price_per_unit_cents: Optional[int] = None,
+        unit: Optional[str] = None,
+    ) -> Price:
+        return cls(
+            base_price=base_price_cents / 100 if base_price_cents is not None else None,
+            price_per_unit=price_per_unit_cents / 100 if price_per_unit_cents is not None else None,
+            unit=unit,
+        )
 
     def __repr__(self):
         if self.price_per_unit and self.unit:

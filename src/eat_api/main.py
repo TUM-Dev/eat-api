@@ -57,20 +57,14 @@ def jsonify(weeks: Dict[tuple[int, int], Week], directory: str, canteen: Canteen
     if not os.path.exists(json_dir):
         os.makedirs(json_dir)
 
-    # convert all weeks to one JSON object
-    weeks_json_all = json.dumps(
-        {
-            "version": JSON_VERSION,
-            "canteen_id": canteen.canteen_id,
-            "weeks": [week.to_json_obj() for week in weeks.values()],
-        },
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
-
-    # write JSON object to file
+    # write all weeks to one JSON object
+    combined_payload = {
+        "version": JSON_VERSION,
+        "canteen_id": canteen.canteen_id,
+        "weeks": [week.to_json_obj() for week in weeks.values()],
+    }
     with open(f"{json_dir}/{combined_df_name}.json", "w", encoding="utf-8") as outfile:
-        json.dump(json.loads(weeks_json_all), outfile, separators=(",", ":"), ensure_ascii=False)
+        json.dump(combined_payload, outfile, separators=(",", ":"), ensure_ascii=False)
 
 
 def main():

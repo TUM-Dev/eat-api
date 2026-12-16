@@ -35,20 +35,17 @@ class TestPricePrecision:
             "unit": None,
         }
 
-    def test_price_properties_always_calculate_from_cents(self) -> None:
+    def test_price_is_immutable_and_computes_euro_properties(self) -> None:
         price = Price(100, 90, "100g")
         assert price.base_price == 1.0
         assert price.price_per_unit == 0.9
 
-        price.base_price_in_cents = 250
-        price.price_per_unit_in_cents = 115
-        assert price.base_price == 2.5
-        assert price.price_per_unit == 1.15
+        empty = Price()
+        assert empty.base_price is None
+        assert empty.price_per_unit is None
 
-        price.base_price_in_cents = None
-        price.price_per_unit_in_cents = None
-        assert price.base_price is None
-        assert price.price_per_unit is None
+        with pytest.raises(AttributeError):
+            price.base_price_in_cents = 250  # type: ignore[misc]
 
     def test_price_per_unit_in_cents_serialization(self) -> None:
         price = Price(0, 30, "100g")
@@ -88,19 +85,11 @@ class TestPricePrecision:
         assert hash(from_sum) == hash(from_literal) == hash(from_euros)
         assert len({from_sum, from_literal, from_euros}) == 1
 
-    def test_set_base_price_in_cents(self) -> None:
-        prices = Prices(Price(100), Price(200), Price(300))
-        prices.set_base_price_in_cents(540)
-
-        assert prices.students is not None
-        assert prices.staff is not None
-        assert prices.guests is not None
-        assert prices.students.base_price_in_cents == 540
-        assert prices.staff.base_price_in_cents == 540
-        assert prices.guests.base_price_in_cents == 540
-        assert prices.students.base_price == 5.4
-        assert prices.staff.base_price == 5.4
-        assert prices.guests.base_price == 5.4
+    def test_prices_fallback_defaults_to_students_price(self) -> None:
+        prices = Prices(Price(540))
+        assert prices.students == Price(540)
+        assert prices.staff == Price(540)
+        assert prices.guests == Price(540)
 
     @pytest.mark.parametrize(
         ("price_str", "expected_cents"),

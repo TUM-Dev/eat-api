@@ -600,7 +600,7 @@ class MedizinerMensaMenuParser(MenuParser):
         "Z": {Label.MOLLUSCS},
     }
 
-    def parse_dish(self, dish_str):
+    def parse_dish(self, dish_str: str, dish_type: str = "Tagesgericht") -> Dish:
         labels = set()
         matches = re.findall(self.labels_regex, dish_str)
         while len(matches) > 0:
@@ -619,7 +619,7 @@ class MedizinerMensaMenuParser(MenuParser):
                 dish_price = Prices(Price(Price.parse_cents(match[0])))
         dish_str = re.sub(self.price_regex, "", dish_str)
 
-        return Dish(dish_str, dish_price, labels, "Tagesgericht")
+        return Dish(dish_str, dish_price, labels, dish_type)
 
     def parse(self, canteen: Canteen) -> Optional[Dict[datetime.date, Menu]]:
         page = requests.get(self.startPageurl, timeout=10.0)
@@ -723,19 +723,14 @@ class MedizinerMensaMenuParser(MenuParser):
                 mains_str += day_line[40:100].strip() + "\n"
 
             soup_str = soup_str.replace("-\n", "").strip().replace("\n", " ")
-            soup = self.parse_dish(soup_str)
-            if len(dish_types) > 0:
-                soup.dish_type = dish_types[0]
-            else:
-                soup.dish_type = "Suppe"
+            soup_type = dish_types[0] if dish_types else "Suppe"
+            soup = self.parse_dish(soup_str, dish_type=soup_type)
             dishes = []
             if soup.name not in ["", "Feiertag"]:
                 dishes.append(soup)
 
             # prepare dish type
-            dish_type = ""
-            if len(dish_types) > 1:
-                dish_type = dish_types[1]
+            dish_type = dish_types[1] if len(dish_types) > 1 else "Tagesgericht"
 
             # https://regex101.com/r/MDFu1Z/1
             for dish_str in re.split(r"(\n{2,}|(?<!mit)\n(?=[A-Z]))", mains_str):
@@ -744,12 +739,9 @@ class MedizinerMensaMenuParser(MenuParser):
                     dish_type = "Extraessen"
                     continue
                 dish_str = dish_str.strip().replace("\n", " ")
-                dish = self.parse_dish(dish_str)
-                dish.name = dish.name.strip()
-                if dish.name not in ["", "Feiertag"]:
-                    if dish_type:
-                        dish.dish_type = dish_type
-                    dishes.append(dish)
+                dish = self.parse_dish(dish_str, dish_type=dish_type)
+                if dish.name.strip() not in ["", "Feiertag"]:
+                    dishes.append(Dish(dish.name.strip(), dish.prices, dish.labels, dish.dish_type))
 
             date = self.get_date(year, week_number, self.weekday_positions[key])
             menu = Menu(date, dishes)

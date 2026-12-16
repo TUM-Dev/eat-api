@@ -12,7 +12,7 @@ def enum_to_api_representation_dict(api_representables: List[Type[entities.ApiRe
     representations = []
     for api_representable in api_representables:
         representations += [api_representable.to_api_representation()]
-    return json.dumps(representations, separators=(",", ":"))
+    return json.dumps(representations, separators=(",", ":"), ensure_ascii=False)
 
 
 def write_enum_as_api_representation_to_file(base_dir: str, filename: str, enum_type: Type[Enum]) -> None:

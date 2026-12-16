@@ -19,7 +19,7 @@ def main(directory: Path = Path("dist")) -> None:
         sys.exit("No menus available. Refusing to publish an empty all.json.")
 
     with (directory / "all.json").open("w", encoding="utf-8") as output:
-        json.dump({"canteens": canteens}, output, separators=(",", ":"))
+        json.dump({"canteens": canteens}, output, separators=(",", ":"), ensure_ascii=False)
 
 
 if __name__ == "__main__":

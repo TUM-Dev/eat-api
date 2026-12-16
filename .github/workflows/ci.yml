@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  pytest:
+  check:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
@@ -28,6 +28,14 @@ jobs:
         sudo apt update -y
         sudo apt install -y libxml2-dev libxslt1-dev
         uv sync --locked --all-extras --dev
+
+    - name: Lint and format check
+      run: |
+        uv run ruff check .
+        uv run ruff format --check .
+
+    - name: Type check
+      run: uv run mypy --check-untyped-defs src/
 
     - name: Test with pytest
       run: uv run --locked pytest

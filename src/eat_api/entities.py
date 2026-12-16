@@ -493,6 +493,8 @@ class Menu:
     menu_date: datetime.date
     dishes: List[Dish]
 
+    __hash__ = None  # type: ignore[assignment]
+
     def __repr__(self) -> str:
         return f"{self.menu_date}: {self.dishes}"
 

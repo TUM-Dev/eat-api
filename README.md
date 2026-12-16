@@ -15,13 +15,13 @@ Simple static JSON API for the canteens of the [Studierendenwerk München Oberba
 | Mensa Garching                 | `mensa-garching`               | [Boltzmannstraße 19, Garching](https://www.google.com/maps?q=Boltzmannstraße+19,+Garching)                                  |
 | Mensa Leopoldstraße            | `mensa-leopoldstr`             | [Leopoldstraße 13a, München](https://www.google.com/maps?q=Leopoldstraße+13a,+München)                                      |
 | Mensa Lothstraße               | `mensa-lothstr`                | [Lothstraße 13d, München](https://www.google.com/maps?q=Lothstraße+13d,+München)                                            |
-| Mensa Martinsried              | `mensa-martinsried`            | [Großhaderner Straße 6, Planegg-Martinsried](https://www.google.com/maps?q=Großhaderner%20Straße+6,+Planegg-Martinsried)    |
+| Mensa Martinsried              | `mensa-martinsried`            | [Großhaderner Straße 44, Planegg-Martinsried](https://www.google.com/maps?q=Großhaderner%20Straße+44,+Planegg-Martinsried) |
 | Mensa Pasing                   | `mensa-pasing`                 | [Am Stadtpark 20, München](https://www.google.com/maps?q=Am%20Stadtpark+20,+München)                                        |
 | Mensa Ottobrunn-Taufkirchen    | `mensa-ottobrunn`              | [Willy-Messerschmitt-Straße 5, Taufkirchen](https://www.google.com/maps?q=Willy-Messerschmitt-Straße+5,+Taufkirchen)        |
 | Mensa Weihenstephan            | `mensa-weihenstephan`          | [Maximus-von-Imhof-Forum 5, Freising](https://www.google.com/maps?q=Maximus-von-Imhof-Forum+5,+Freising)                    |
 | StuBistro Arcisstraße          | `stubistro-arcisstr`           | [Arcisstraße 12, München](https://www.google.com/maps?q=Arcisstraße+12,+München)                                            |
 | StuBistro Goethestraße         | `stubistro-goethestr`          | [Goethestraße 70, München](https://www.google.com/maps?q=Goethestraße+70,+München)                                          |
-| StuBistro Butenandstr          | `stubistro-butenandstr`        | [Butenandtstraße 13, Gebäude F, München](https://www.google.com/maps?q=Butenandtstraße+13,+Gebäude+F,+München)              |
+| StuBistro Butenandtstraße      | `stubistro-butenandstr`        | [Butenandtstraße 13, Gebäude F, München](https://www.google.com/maps?q=Butenandtstraße+13,+Gebäude+F,+München)              |
 | StuBistro Rosenheim            | `stubistro-rosenheim`          | [Hochschulstraße 1, Rosenheim](https://www.google.com/maps?q=Hochschulstraße+1,+Rosenheim)                                  |
 | StuBistro Schellingstraße      | `stubistro-schellingstr`       | [Schellingstraße 3, München](https://www.google.com/maps?q=Schellingstraße+3,+München)                                      |
 | StuBistro Martinsried          | `stubistro-martinsried`        | [Großhadernerstr. 9a, 82152 Planegg-Martinsried](https://www.google.com/maps/place/Gro%C3%9Fhaderner+Str.+9,+82152+Planegg) |
@@ -34,6 +34,8 @@ Simple static JSON API for the canteens of the [Studierendenwerk München Oberba
 | StuCafé Karlstraße             | `stucafe-karlstr`              | [Karlstraße 6, München](https://www.google.com/maps?q=Karlstraße+6,+München)                                                |
 | StuCafé Pasing                 | `stucafe-pasing`               | [Am Stadtpark 20, München](https://www.google.com/maps?q=Am%20Stadtpark+20,+München)                                        |
 | FMI Bistro Garching            | `fmi-bistro`                   | [Boltzmannstraße 3, Garching](https://www.google.com/maps?q=Boltzmannstraße+3,+Garching)                                    |
+| Mediziner Mensa                | `mediziner-mensa`              | [Ismaninger Straße 22, München](https://www.google.com/maps?q=Ismaninger+Straße+22,+München)                                |
+| Mensa Straubing                | `mensa-straubing`              | [Schulgasse 22, Straubing](https://www.google.com/maps?q=Schulgasse+22,+Straubing)                                          |
 | Mensa Bildungscampus Heilbronn | `mensa-bildungscampus-heilbronn` | [Bildungscampus 8, Heilbronn](https://maps.app.goo.gl/Jq2p9fKkjTMPrvd39)                                                  |
 
 ### 🔗 Menu Sources
@@ -65,15 +67,10 @@ GitHub Actions publishes static JSON files to the `gh-pages` branch. Each build 
 
 Full endpoint documentation is available at **[tum-dev.github.io/eat-api/docs](https://tum-dev.github.io/eat-api/docs/)**.
 
-Use the ISO week year and two-digit ISO week number in the menu URL (for example, December 30, 2024 falls in week `01` of `2025`):
+Use the language prefix (`de/` or `en/`), ISO week year, and two-digit ISO week number in the menu URL (for example, December 30, 2024 falls in week `01` of `2025`):
 
 ```text
-https://tum-dev.github.io/eat-api/<canteen>/<year>/<week-number>.json
-```
-
-For English-translated menus, prefix the path with `en/`:
-
-```text
+https://tum-dev.github.io/eat-api/de/<canteen>/<year>/<week-number>.json
 https://tum-dev.github.io/eat-api/en/<canteen>/<year>/<week-number>.json
 ```
 
@@ -82,64 +79,27 @@ https://tum-dev.github.io/eat-api/en/<canteen>/<year>/<week-number>.json
 Menu of Mensa Garching for week 20 in 2019:
 
 ```text
-https://tum-dev.github.io/eat-api/mensa-garching/2019/20.json
+https://tum-dev.github.io/eat-api/de/mensa-garching/2019/20.json
 ```
 
 ### 💻 CLI
 
-The JSON files are produced by the CLI in this repository, which you can also run directly:
-
-```bash
-$ uv run src/main.py --help
-usage: main.py [-h] (-p CANTEEN | --canteen-ids | --print-canteens)
-               [-j PATH | --openmensa PATH | -d DATE] [-c]
-
-options:
-  -h, --help           show this help message and exit
-  -p, --parse CANTEEN  the canteen you want to eat at
-  --canteen-ids        prints all available canteen IDs to stdout with a new
-                       line after each canteen
-  --print-canteens     prints all available canteens formated as JSON
-  -j, --jsonify PATH   directory for JSON output
-  --openmensa PATH     directory for OpenMensa XML output
-  -d, --date DATE      date (DD.MM.YYYY) of the day of which you want to get
-                       the menu
-  -c, --combine        only for jsonify: creates a "combined.json" file
-                       containing all dishes for the canteen specified
-```
-
-Pass `-p <canteen>` (e.g. `mensa-garching`) to fetch menus. Omit `-d` to print the whole current week, or use `-j` to emit the JSON files used by the API.
-
-#### Examples
+The JSON files are produced by the `eat-api` CLI in this repository:
 
 ```bash
 # Get the menus for the whole current week at Mensa Garching
-uv run src/main.py -p mensa-garching
+uv run eat-api -p mensa-garching
 
 # Get the menu for April 2 at Mensa Arcisstraße
-uv run src/main.py -p mensa-arcisstr -d 02.04.2025
+uv run eat-api -p mensa-arcisstr -d 02.04.2025
+
+# Build the full static API (de/, en/, OpenMensa feeds, enums/)
+DEEPL_API_KEY="your_key" uv run eat-api --build dist
 ```
 
 ### 🌍 Translations
 
-Dish names are provided in German by the Studentenwerk and translated via the DeepL API.
-Set `DEEPL_API_KEY`, generate JSON files with the CLI, and run the translation script:
-
-```bash
-DEEPL_API_KEY="your_key" uv run src/translate.py path/to/json/files output EN-US
-```
-
-The third argument selects any DeepL target language (e.g. `EN-US`). Translations are cached in `translations.json` (pass `--no-cache` to disable caching).
-
-### 📦 Generating Enum JSONs
-
-`canteens.json`, `labels.json`, and `languages.json` are generated from the `Canteen`, `Label`, and `Language` enums:
-
-```bash
-uv run src/enum_json_creator.py [path/to/directory]
-```
-
-If no path is specified, files are written to `./dist/enums`.
+Dish names are provided in German by the Studentenwerk and translated via the DeepL API during `eat-api --build` (or standalone via `uv run python -m eat_api.translate`). Translations are cached in `en/translations.json` and stale entries are pruned automatically on full builds.
 
 ## 🌟 Projects Using `eat-api`
 
@@ -179,5 +139,5 @@ uv run pre-commit run --all-files
 uv run --locked pytest
 
 # Run a specific test class
-uv run --locked pytest src/test/test_menu_parser.py::TestStudentenwerkMenuParser
+uv run --locked pytest tests/test_menu_parser.py::TestStudentenwerkMenuParser
 ```

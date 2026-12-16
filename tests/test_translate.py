@@ -6,7 +6,7 @@ from syrupy.extensions.json import JSONSnapshotExtension
 
 from eat_api.entities import Canteen
 from eat_api.translate import Translator, translate_days, translate_file
-from eat_api.utils.file_util import load_ordered_json
+from eat_api.utils.file_util import load_json
 
 
 class FakeTranslator:
@@ -39,7 +39,7 @@ class TestTranslate:
         with tempfile.TemporaryDirectory() as temp_dir:
             output = pathlib.Path(temp_dir) / "week_31.json"
             translate_file(input_file, output, translator)
-            translated = load_ordered_json(output)
+            translated = load_json(output)
 
         assert translated == snapshot_json
 
@@ -51,7 +51,7 @@ class TestTranslate:
         with tempfile.TemporaryDirectory() as temp_dir:
             output = pathlib.Path(temp_dir) / "combined.json"
             translate_file(input_file, output, translator)
-            translated = load_ordered_json(output)
+            translated = load_json(output)
 
         assert translated == snapshot_json
 

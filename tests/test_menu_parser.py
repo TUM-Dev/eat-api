@@ -18,7 +18,7 @@ from eat_api.parsers import (
     StraubingMensaMenuParser,
     StudentenwerkMenuParser,
 )
-from eat_api.utils import file_util, json_util
+from eat_api.utils import file_util
 
 
 @pytest.fixture
@@ -86,7 +86,7 @@ class TestStudentenwerkMenuParser:
         with tempfile.TemporaryDirectory() as temp_dir:
             # store output in the tempdir
             main.jsonify(weeks, temp_dir, canteen, True)
-            assert file_util.load_ordered_json(os.path.join(temp_dir, "combined.json")) == snapshot_json
+            assert file_util.load_json(os.path.join(temp_dir, "combined.json")) == snapshot_json
 
     def __get_menus(self, canteen: Canteen) -> Dict[date, Menu]:
         menus = {}
@@ -117,7 +117,7 @@ class TestStudentenwerkMenuParser:
         menus = self.__get_menus(Canteen.MENSA_GARCHING)
         weeks = Week.to_weeks(menus)
         for calendar_week in calendar_weeks:
-            generated_week = json_util.order_json_objects(weeks[2024, calendar_week].to_json_obj())
+            generated_week = weeks[2024, calendar_week].to_json_obj()
             assert generated_week == snapshot_json
 
 
@@ -136,7 +136,7 @@ class TestFMIBistroParser:
         with tempfile.TemporaryDirectory() as temp_dir:
             # store output in the tempdir
             main.jsonify(weeks, temp_dir, Canteen.FMI_BISTRO, True)
-            generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined.json"))
+            generated = file_util.load_json(os.path.join(temp_dir, "combined.json"))
             assert generated == snapshot_json
 
 
@@ -164,7 +164,7 @@ class TestMedizinerMensaParser:
                 # store output in the tempdir
                 main.jsonify(weeks, temp_dir, Canteen.MEDIZINER_MENSA, True)
                 # open the generated file
-                generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined.json"))
+                generated = file_util.load_json(os.path.join(temp_dir, "combined.json"))
                 assert generated == snapshot_json
 
 
@@ -186,5 +186,5 @@ class TestStraubingMensaMenuParser:
                 # store output in the tempdir
                 main.jsonify(weeks, temp_dir, Canteen.MENSA_STRAUBING, True)
                 # open the generated file
-                generated = file_util.load_ordered_json(os.path.join(temp_dir, "2022", f"{calendar_week}.json"))
+                generated = file_util.load_json(os.path.join(temp_dir, "2022", f"{calendar_week}.json"))
                 assert generated == snapshot_json

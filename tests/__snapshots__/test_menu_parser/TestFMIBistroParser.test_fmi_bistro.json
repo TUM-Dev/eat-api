@@ -1,2486 +1,875 @@
-[
-  [
-    "canteen_id",
-    "fmi-bistro"
-  ],
-  [
-    "version",
-    "3.0"
-  ],
-  [
-    "weeks",
-    [
-      [
-        [
-          "days",
-          [
-            [
-              [
-                "date",
-                "2023-05-22"
+{
+  "canteen_id": "fmi-bistro",
+  "version": "3.0",
+  "weeks": [
+    {
+      "days": [
+        {
+          "date": "2023-05-22",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Pulled Chicken im Fladenbrot mit Kraut / Rotkraut, Salat, Tomate und Joghurtdip"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              730
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "vegane Kibbelringe auf gemischten Salat"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Süßkartoffelauflauf mit Gurken- Dillsalat"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              600
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "date",
-                "2023-05-23"
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN",
+                "MILK"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "MünchnerSchnitzel mit Bratkartoffeln"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              800
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              720
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              720
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Glasnudelsalat mit Erdnüsse, Gemüsestreifen und Sweet Chili Soße"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              570
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              490
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              490
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Frühlingsrolle auf Glasnudelsalat mit Sweet Chili Soße"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              600
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "date",
-                "2023-05-24"
+              "name": "Pulled Chicken im Fladenbrot mit Kraut / Rotkraut, Salat, Tomate und Joghurtdip",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 730,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Rindergeschnetzeltes mit Champignons, Paprika und Knöpfle"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              800
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              720
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              720
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Yellow Thai Curry mit PakChoi und Basmatireis"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Kartoffeltasche mit Mozzarella-Tomate gefüllt auf Gemüsereis mit Sauerrahmdip"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              600
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "date",
-                "2023-05-26"
+              "name": "Süßkartoffelauflauf mit Gurken- Dillsalat",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 600,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Bandnudeln al Tonno (in Thunfisch Tomatenragout)"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              730
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "vegane Fischfrikadelle auf veganem Kartoffelstampf"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              730
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Bunte Gnocchi al forno mit Gemüse überbacken"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ]
+              "name": "vegane Kibbelringe auf gemischten Salat",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
           ]
-        ],
-        [
-          "number",
-          21
-        ],
-        [
-          "year",
-          2023
-        ]
+        },
+        {
+          "date": "2023-05-23",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
+              ],
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "MünchnerSchnitzel mit Bratkartoffeln",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 800,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 720,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 720,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN"
+              ],
+              "name": "Frühlingsrolle auf Glasnudelsalat mit Sweet Chili Soße",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 600,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
+              ],
+              "name": "Glasnudelsalat mit Erdnüsse, Gemüsestreifen und Sweet Chili Soße",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 570,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 490,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 490,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2023-05-24",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
+              ],
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Rindergeschnetzeltes mit Champignons, Paprika und Knöpfle",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 800,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 720,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 720,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Kartoffeltasche mit Mozzarella-Tomate gefüllt auf Gemüsereis mit Sauerrahmdip",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 600,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
+              ],
+              "name": "Yellow Thai Curry mit PakChoi und Basmatireis",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2023-05-26",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
+              ],
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Bandnudeln al Tonno (in Thunfisch Tomatenragout)",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 730,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Bunte Gnocchi al forno mit Gemüse überbacken",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
+              ],
+              "name": "vegane Fischfrikadelle auf veganem Kartoffelstampf",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 730,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
+          ]
+        }
       ],
-      [
-        [
-          "days",
-          [
-            [
-              [
-                "date",
-                "2023-05-30"
+      "number": 21,
+      "year": 2023
+    },
+    {
+      "days": [
+        {
+          "date": "2023-05-30",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Hähnchenschnitzel paniert auf Paprikarahmsoße und Butternudeln"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              750
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              670
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              670
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "One Pot Pasta mit weißem und grünem Spargel"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "One Pot Pasta mit weißem und grünem Spargel"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "date",
-                "2023-05-31"
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Ofenfrischer Schweinebraten mit Bierjus, Kartoffelknödel und Bayr. Kraut"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              770
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              690
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              690
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Geschmorter Paprikaspitz mit Reis"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Schafkäse auf geschmorte Tomaten- Zwiebelragout, Oliven und Mandelreis"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "date",
-                "2023-06-01"
+              "name": "Hähnchenschnitzel paniert auf Paprikarahmsoße und Butternudeln",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 750,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 670,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 670,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Griechische Hähnchen- Gyrospfanne mit Zucchini, Kirschtomate, Zwiebeln und mit Ouzu abgeschmeckt dazu Kräuterreis"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              730
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "GLUTEN"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Salatteller mit Austernpilzen und Baguettestück"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Gemüse Pflanzerl mit Kräuterquark und Kartoffelsalat"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              600
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "date",
-                "2023-06-02"
+              "name": "One Pot Pasta mit weißem und grünem Spargel",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
               ],
-              [
-                "dishes",
-                [
-                  [
-                    [
-                      "dish_type",
-                      "Fleisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Fischfilet pochiert auf Blattspinat mit Kartoffeln"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              730
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              650
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Suppe"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Tagessuppe"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              200
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              120
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegan"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CELERY"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Gemüse Reispfanne mit Minz- Sojajoghurt"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              600
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              520
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ],
-                  [
-                    [
-                      "dish_type",
-                      "Vegetarisch"
-                    ],
-                    [
-                      "labels",
-                      [
-                        "CHICKEN_EGGS",
-                        "GLUTEN",
-                        "MILK"
-                      ]
-                    ],
-                    [
-                      "name",
-                      "Kaiserschmarrn mit Apfelmus"
-                    ],
-                    [
-                      "prices",
-                      [
-                        [
-                          "guests",
-                          [
-                            [
-                              "base_price_in_cents",
-                              630
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "staff",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ],
-                        [
-                          "students",
-                          [
-                            [
-                              "base_price_in_cents",
-                              550
-                            ],
-                            [
-                              "price_per_unit_in_cents",
-                              null
-                            ],
-                            [
-                              "unit",
-                              null
-                            ]
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
-              ]
-            ]
+              "name": "One Pot Pasta mit weißem und grünem Spargel",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
           ]
-        ],
-        [
-          "number",
-          22
-        ],
-        [
-          "year",
-          2023
-        ]
-      ]
-    ]
+        },
+        {
+          "date": "2023-05-31",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
+              ],
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
+              ],
+              "name": "Ofenfrischer Schweinebraten mit Bierjus, Kartoffelknödel und Bayr. Kraut",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 770,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 690,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 690,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Schafkäse auf geschmorte Tomaten- Zwiebelragout, Oliven und Mandelreis",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY"
+              ],
+              "name": "Geschmorter Paprikaspitz mit Reis",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2023-06-01",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
+              ],
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
+              ],
+              "name": "Griechische Hähnchen- Gyrospfanne mit Zucchini, Kirschtomate, Zwiebeln und mit Ouzu abgeschmeckt dazu Kräuterreis",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 730,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CELERY",
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Gemüse Pflanzerl mit Kräuterquark und Kartoffelsalat",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 600,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY",
+                "GLUTEN"
+              ],
+              "name": "Salatteller mit Austernpilzen und Baguettestück",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2023-06-02",
+          "dishes": [
+            {
+              "dish_type": "Suppe",
+              "labels": [
+                "CELERY",
+                "MILK"
+              ],
+              "name": "Tagessuppe",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 200,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 120,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Fleisch",
+              "labels": [
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Fischfilet pochiert auf Blattspinat mit Kartoffeln",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 730,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 650,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegetarisch",
+              "labels": [
+                "CHICKEN_EGGS",
+                "GLUTEN",
+                "MILK"
+              ],
+              "name": "Kaiserschmarrn mit Apfelmus",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 630,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 550,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            },
+            {
+              "dish_type": "Vegan",
+              "labels": [
+                "CELERY"
+              ],
+              "name": "Gemüse Reispfanne mit Minz- Sojajoghurt",
+              "prices": {
+                "guests": {
+                  "base_price_in_cents": 600,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "staff": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                },
+                "students": {
+                  "base_price_in_cents": 520,
+                  "price_per_unit_in_cents": null,
+                  "unit": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "number": 22,
+      "year": 2023
+    }
   ]
-]
+}

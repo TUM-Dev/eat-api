@@ -1,0 +1,639 @@
+{
+  "days": [
+    {
+      "date": "2022-04-20",
+      "dishes": [
+        {
+          "dish_type": "Suppe",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "MILK",
+            "VEGETARIAN"
+          ],
+          "name": "Tomatensuppe",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 100,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 80,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "HG1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "VEGAN",
+            "VEGETARIAN"
+          ],
+          "name": "Weißkohlcurry mit Bio-Basmatireis",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 360,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 280,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "HG2",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CEREAL",
+            "FISH",
+            "MILK",
+            "MOLLUSCS",
+            "PHOSPHATES",
+            "SESAME",
+            "WHEAT"
+          ],
+          "name": "Rabas Epanadas mit Tzaziki und Fladenbrot",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 460,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 390,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 310,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "CEREAL",
+            "VEGAN",
+            "VEGETARIAN",
+            "WHEAT"
+          ],
+          "name": "Blumenkohl polnisch",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 190,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 140,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 120,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B2",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "SULFITES",
+            "SULPHURS",
+            "VEGETARIAN"
+          ],
+          "name": "Gemischter Salat",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 130,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "N1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "SOY",
+            "VEGAN",
+            "VEGETARIAN"
+          ],
+          "name": "Heidelbeerjoghurt - vegan",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 160,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 120,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 100,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "N2",
+          "labels": [
+            "MILK",
+            "PEANUTS",
+            "VEGETARIAN"
+          ],
+          "name": "Erdnuss-Aprikosen Creme",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 170,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 120,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "date": "2022-04-21",
+      "dishes": [
+        {
+          "dish_type": "Suppe",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "CEREAL",
+            "CHICKEN_EGGS",
+            "VEGETARIAN",
+            "WHEAT"
+          ],
+          "name": "Gemüsebrühe mit Kräuternockerl",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 100,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 80,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "HG1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "CEREAL",
+            "CHICKEN_EGGS",
+            "MILK",
+            "VEGETARIAN",
+            "WHEAT"
+          ],
+          "name": "Strozzapreti mit Bärlauchsoße",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 360,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 280,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "HG2",
+          "labels": [
+            "ALCOHOL",
+            "ANTIOXIDANTS",
+            "BEEF",
+            "CELERY",
+            "CEREAL",
+            "CHICKEN_EGGS",
+            "MEAT",
+            "MUSTARD",
+            "PORK",
+            "PRESERVATIVES",
+            "SULFITES",
+            "WHEAT"
+          ],
+          "name": "Rinderroulade Hausfrauen Art mit Spätzle",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 570,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 520,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 420,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "SULFITES",
+            "SULPHURS",
+            "VEGETARIAN"
+          ],
+          "name": "Gemischter Salat",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 130,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B2",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CEREAL",
+            "CHICKEN_EGGS",
+            "VEGETARIAN",
+            "WHEAT"
+          ],
+          "name": "Spätzle",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 140,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B3",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "MILK",
+            "VEGETARIAN"
+          ],
+          "name": "Wirsinggemüse",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 140,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "N1",
+          "labels": [
+            "MILK",
+            "VEGETARIAN"
+          ],
+          "name": "Erdbeerpudding",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 160,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 110,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 90,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "N2",
+          "labels": [
+            "VEGAN",
+            "VEGETARIAN"
+          ],
+          "name": "Veganer Kokos-Sahnepudding",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 170,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 120,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "date": "2022-04-22",
+      "dishes": [
+        {
+          "dish_type": "Suppe",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "VEGAN",
+            "VEGETARIAN"
+          ],
+          "name": "Süßkartoffel-Kokos-Suppe",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 100,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 80,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "HG1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "CEREAL",
+            "CHICKEN_EGGS",
+            "MEAT",
+            "MILK",
+            "PHOSPHATES",
+            "PORK",
+            "PRESERVATIVES",
+            "WHEAT"
+          ],
+          "name": "Maultaschen mit Specksoße auf Sauerkraut",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 360,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 280,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "HG2",
+          "labels": [
+            "CEREAL",
+            "DYESTUFF",
+            "MILK",
+            "SOY",
+            "VEGETARIAN",
+            "WHEAT"
+          ],
+          "name": "Apfelstrudel mit Vanillesauce",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 440,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 340,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 280,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "MILK",
+            "VEGETARIAN"
+          ],
+          "name": "Erbsen-Karotten-Gemüse",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 190,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 140,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 120,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "B2",
+          "labels": [
+            "ANTIOXIDANTS",
+            "CELERY",
+            "SULFITES",
+            "SULPHURS",
+            "VEGETARIAN"
+          ],
+          "name": "Gemischter Salat",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 200,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 130,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "N1",
+          "labels": [
+            "ANTIOXIDANTS",
+            "MILK",
+            "VEGETARIAN"
+          ],
+          "name": "Ananasjoghurt",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 160,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 110,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 90,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        },
+        {
+          "dish_type": "N2",
+          "labels": [
+            "MILK",
+            "VEGETARIAN"
+          ],
+          "name": "Cappuccinomousse",
+          "prices": {
+            "guests": {
+              "base_price_in_cents": 170,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "staff": {
+              "base_price_in_cents": 150,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            },
+            "students": {
+              "base_price_in_cents": 120,
+              "price_per_unit_in_cents": null,
+              "unit": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "number": 16,
+  "version": "3.0",
+  "year": 2022
+}

@@ -10,4 +10,4 @@ def test_print_canteens_writes_json_to_stdout(monkeypatch, capsys):
     main.main()
     captured = capsys.readouterr()
     assert captured.err == ""
-    assert [entry["canteen_id"] for entry in json.loads(captured.out)] == [c.canteen_id for c in Canteen]
+    assert [entry["id"] for entry in json.loads(captured.out)] == [c.canteen_id for c in Canteen]

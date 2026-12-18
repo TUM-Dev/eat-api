@@ -49,21 +49,13 @@ def jsonify(weeks: Dict[tuple[int, int], Week], directory: str, canteen: Canteen
     # check if combine parameter got set
     if not combine_dishes:
         return
-    # the name of the output directory and file
-    combined_df_name = "combined"
-
-    # create directory for combined output
-    json_dir = f"{directory}/{combined_df_name}"
-    if not os.path.exists(json_dir):
-        os.makedirs(json_dir)
-
     # write all weeks to one JSON object
     combined_payload = {
         "version": JSON_VERSION,
         "canteen_id": canteen.canteen_id,
         "weeks": [week.to_json_obj() for week in weeks.values()],
     }
-    with open(f"{json_dir}/{combined_df_name}.json", "w", encoding="utf-8") as outfile:
+    with open(f"{directory}/combined.json", "w", encoding="utf-8") as outfile:
         json.dump(combined_payload, outfile, separators=(",", ":"), ensure_ascii=False)
 
 
@@ -72,7 +64,7 @@ def main():
     args = cli.parse_cli_args()
 
     if args.print_canteens:
-        print(enum_json_creator.enum_to_api_representation_dict(list(Canteen)))
+        print(enum_json_creator.enum_to_json(list(Canteen)))
         return
     if args.canteen_ids:
         for c in list(Canteen):

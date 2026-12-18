@@ -9,11 +9,6 @@ from enum import Enum
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-class ApiRepresentable:
-    def to_api_representation(self) -> Dict[str, object]:
-        return {}
-
-
 @dataclass(frozen=True)
 class Price:
     base_price_in_cents: Optional[int] = None
@@ -102,6 +97,8 @@ class OpenHours:
     wed: Optional[Tuple[str, str]] = None
     thu: Optional[Tuple[str, str]] = None
     fri: Optional[Tuple[str, str]] = None
+    sat: Optional[Tuple[str, str]] = None
+    sun: Optional[Tuple[str, str]] = None
 
     @classmethod
     def weekdays(
@@ -128,6 +125,8 @@ class OpenHours:
             "wed": self.day_to_obj(self.wed),
             "thu": self.day_to_obj(self.thu),
             "fri": self.day_to_obj(self.fri),
+            "sat": self.day_to_obj(self.sat),
+            "sun": self.day_to_obj(self.sun),
         }
 
 
@@ -140,7 +139,7 @@ class CanteenInfo:
     queue_status: Optional[str] = None
 
 
-class Canteen(ApiRepresentable, Enum):
+class Canteen(Enum):
     def __init__(self, info: CanteenInfo) -> None:
         self.long_name = info.long_name
         self.site = info.location
@@ -177,7 +176,7 @@ class Canteen(ApiRepresentable, Enum):
     )
     MENSA_MARTINSRIED = CanteenInfo(
         long_name="Mensa Martinsried",
-        location=Location("Großhaderner Straße 44, Plategg", 48.109824, 11.460006),
+        location=Location("Großhaderner Straße 44, Planegg-Martinsried", 48.109824, 11.460006),
         url_id=412,
         open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
@@ -213,7 +212,7 @@ class Canteen(ApiRepresentable, Enum):
         open_hours=OpenHours.weekdays("11:00", "14:00"),
     )
     STUBISTRO_BUTENANDSTR = CanteenInfo(
-        long_name="StuBistro Butenandstraße",
+        long_name="StuBistro Butenandtstraße",
         location=Location("Butenandtstraße 13, Gebäude F, München", 48.113744, 11.467514),
         url_id=414,
         open_hours=OpenHours.weekdays("09:00", "15:00", fri_end="14:30"),
@@ -322,36 +321,35 @@ class Canteen(ApiRepresentable, Enum):
     def get_canteen_by_str(canteen_str: str) -> Canteen:
         return Canteen[canteen_str.upper().replace("-", "_")]
 
-    def to_api_representation(self) -> Dict[str, object]:
+    def to_json_obj(self) -> Dict[str, object]:
         return {
-            "enum_name": self.name,
+            "id": self.canteen_id,
             "name": self.long_name,
             "location": self.site.to_json_obj(),
-            "canteen_id": self.canteen_id,
             "queue_status": self.queue_status,
             "open_hours": self.open_hours.to_json_obj(),
         }
 
 
-class Language(ApiRepresentable, Enum):
+class Language(Enum):
     def __init__(self, base_url: str, label: str, flag: str) -> None:
         self.base_url = base_url
         self.label = label
         self.flag = flag
 
-    DE = "", "Deutsch", "🇩🇪"
-    EN = "en/", "English", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+    DE = "de/", "Deutsch", "🇩🇪"
+    EN = "en/", "English", "🇬🇧"
 
-    def to_api_representation(self) -> Dict[str, object]:
+    def to_json_obj(self) -> Dict[str, object]:
         return {
-            "name": self.name,
-            "base_url": self.base_url,  # relative to the root of the api
-            "label": self.label,
+            "id": self.name,
+            "base_url": self.base_url,
+            "name": self.label,
             "flag": self.flag,
         }
 
 
-class Label(ApiRepresentable, Enum):
+class Label(Enum):
     def __init__(self, text: Dict[Language, str], abbreviation: str) -> None:
         self.text = text
         self.abbreviation = abbreviation
@@ -374,8 +372,8 @@ class Label(ApiRepresentable, Enum):
     HAZELNUTS = {Language.DE: "Haselnüsse", Language.EN: "hazelnuts"}, "🌰"
     WALNUTS = {Language.DE: "Walnüsse", Language.EN: "walnuts"}, "ScW"
     CASHEWS = {Language.DE: "Cashewnüsse", Language.EN: "cashews"}, "ScC"
-    PECAN = {Language.DE: "Pekannüsse", Language.EN: "pecans"}, "ScP"
-    PISTACHIOS = {Language.DE: "Pistazien", Language.EN: "pistachios"}, "ScP"
+    PECAN = {Language.DE: "Pekannüsse", Language.EN: "pecans"}, "ScPe"
+    PISTACHIOS = {Language.DE: "Pistazien", Language.EN: "pistachios"}, "ScPi"
     MACADAMIA = {Language.DE: "Macadamianüsse", Language.EN: "macadamias"}, "ScMa"
     CELERY = {Language.DE: "Sellerie", Language.EN: "celery"}, "Sl"
     MUSTARD = {Language.DE: "Senf", Language.EN: "mustard"}, "Sf"
@@ -426,12 +424,12 @@ class Label(ApiRepresentable, Enum):
             Label.CASHEWS,
             Label.PECAN,
             Label.PISTACHIOS,
-            Label.SESAME,
             Label.WALNUTS,
         }:
             labels |= {Label.SHELL_FRUITS}
         if labels & {
             Label.BARLEY,
+            Label.HYBRIDS,
             Label.OAT,
             Label.RYE,
             Label.SPELT,
@@ -445,12 +443,15 @@ class Label(ApiRepresentable, Enum):
             Label.PORK,
             Label.BEEF,
             Label.VEAL,
+            Label.WILD_MEAT,
+            Label.LAMB,
+            Label.POULTRY,
         }:
             labels |= {Label.MEAT}
 
-    def to_api_representation(self) -> Dict[str, object]:
+    def to_json_obj(self) -> Dict[str, object]:
         return {
-            "enum_name": self.name,
+            "id": self.name,
             "text": {lang.name: text for lang, text in self.text.items()},
             "abbreviation": self.abbreviation,
         }

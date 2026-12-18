@@ -16,7 +16,7 @@ def test_weekly_files_use_iso_year_and_week(tmp_path):
         (2026, 53): ["2027-01-01"],
         (2022, 52): ["2023-01-01"],
     }
-    combined = json.loads((tmp_path / "combined/combined.json").read_text())
+    combined = json.loads((tmp_path / "combined.json").read_text())
     assert len(combined["weeks"]) == len(expected)
     for (year, number), days in expected.items():
         week = json.loads((tmp_path / f"{year}/{number:02d}.json").read_text())

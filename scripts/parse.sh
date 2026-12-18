@@ -17,7 +17,7 @@ fi
 
 parse(){
     echo "Parsing menus for $1..."
-    if uv run eat-api -p "$1" -j "$OUT_DIR/$1" -c; then
+    if uv run eat-api -p "$1" -j "$OUT_DIR/de/$1" -c; then
         echo "Parsing menus for $1 done."
     else
         echo "Skipping unavailable menu for $1" >&2
@@ -32,9 +32,9 @@ done
 wait # Wait for all processes to finish
 
 # Combine all combined.json files to one all.json file:
-uv run scripts/combine.py
+OUT_DIR="$OUT_DIR/de" uv run scripts/combine.py
 
-uv run python -m eat_api.translate "$OUT_DIR" "$OUT_DIR/en" EN-US
+uv run python -m eat_api.translate "$OUT_DIR/de" "$OUT_DIR/en" EN-US
 
 openmensa_list=("fmi-bistro" )
 
@@ -50,9 +50,6 @@ mkdir -p "$ENUM_JSON_PATH"
 echo "Creating Canteen-, Language- and Label-Enum"
 uv run python -m eat_api.enum_json_creator "$ENUM_JSON_PATH"
 
-# Copy canteens.json in the output directory (for backwards compatibility):
-echo "Copying canteens..."
-cp "$ENUM_JSON_PATH/canteens.json" "$OUT_DIR"
 mkdir -p "$DESTINATION"
 cp -R "$OUT_DIR/." "$DESTINATION/"
 echo "Done"

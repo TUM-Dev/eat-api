@@ -6,7 +6,7 @@ from scripts import combine
 
 
 def write_menu(directory, canteen_id, weeks):
-    path = directory / canteen_id / "combined/combined.json"
+    path = directory / canteen_id / "combined.json"
     path.parent.mkdir(parents=True)
     menu = {"canteen_id": canteen_id, "weeks": weeks}
     path.write_text(json.dumps(menu))

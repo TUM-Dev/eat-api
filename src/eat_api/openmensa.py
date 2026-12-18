@@ -1,41 +1,49 @@
+import datetime
+import logging
+from pathlib import Path
+
 from pyopenmensa.feed import LazyBuilder
 
+from eat_api.entities import Dish, Language, Week
 
-def openmensa(weeks, directory):
-    canteen = weeksToCanteenFeed(weeks)
-
-    writeFeedToFile(canteen, directory)
+logger = logging.getLogger(__name__)
 
 
-def weeksToCanteenFeed(weeks):
+def write_openmensa_feed(weeks: dict[tuple[int, int], Week], directory: str | Path) -> None:
+    canteen = weeks_to_canteen_feed(weeks)
+    write_feed_to_file(canteen, directory)
+
+
+def weeks_to_canteen_feed(weeks: dict[tuple[int, int], Week]) -> LazyBuilder:
     canteen = LazyBuilder()  # canteen container
     # iterate through weeks
-    for calendar_week in weeks:
-        # get Week object
-        week = weeks[calendar_week]
-        # get year of calendar week
-        days = week.days
-
+    for week in weeks.values():
         # iterate through days
-        for menu in days:
+        for menu in week.days:
             # iterate through dishes
             for dish in menu.dishes:
-                addDishToCanteen(dish, menu.menu_date, canteen)
-
+                add_dish_to_canteen(dish, menu.menu_date, canteen)
     return canteen
 
 
-def addDishToCanteen(dish, date, canteen):
-    if dish.prices.students is not None and dish.prices.students.base_price is not None:
-        prices = {"other": dish.prices.students.base_price}
-    else:
-        prices = {}
-    if dish.name:
-        canteen.addMeal(date, "Speiseplan", dish.name, prices=prices)
-    else:
-        print("[WARNING] Empty dish name found: " + str(dish))
+def add_dish_to_canteen(dish: Dish, date: datetime.date, canteen: LazyBuilder) -> None:
+    if not dish.name:
+        logger.warning("Empty dish name found: %s", dish)
+        return
+
+    role_prices = (
+        ("student", dish.prices.students),
+        ("employee", dish.prices.staff),
+        ("other", dish.prices.guests),
+    )
+    prices = {
+        role: price.base_price for role, price in role_prices if price is not None and price.base_price is not None
+    }
+    notes = [label.text[Language.DE] for label in sorted(dish.labels)]
+    canteen.addMeal(date, dish.dish_type or "Speiseplan", dish.name, notes=notes, prices=prices)
 
 
-def writeFeedToFile(canteen, directory):
-    with open(f"{str(directory)}/feed.xml", "w", encoding="utf-8") as outfile:
-        outfile.write(canteen.toXMLFeed())
+def write_feed_to_file(canteen: LazyBuilder, directory: str | Path) -> None:
+    output_path = Path(directory) / "feed.xml"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(canteen.toXMLFeed(), encoding="utf-8")

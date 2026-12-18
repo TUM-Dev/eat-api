@@ -35,8 +35,8 @@ jobs:
                 sparse-checkout: en/translations.json
                 sparse-checkout-cone-mode: false
 
-            - name: Parse
-              run: ./scripts/parse.sh
+            - name: Build static API
+              run: uv run eat-api --build dist --cache-file cache/en/translations.json
               env:
                 DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
 

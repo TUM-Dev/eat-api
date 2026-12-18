@@ -5,7 +5,7 @@ import argparse
 from eat_api.entities import Canteen
 
 
-def parse_cli_args():
+def parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser: argparse.ArgumentParser = argparse.ArgumentParser()
     action_group: argparse._MutuallyExclusiveGroup = parser.add_mutually_exclusive_group(
         required=True,
@@ -28,6 +28,11 @@ def parse_cli_args():
         action="store_true",
         help="prints all available canteens formated as JSON",
     )
+    action_group.add_argument(
+        "--build",
+        metavar="PATH",
+        help="fetch all canteens, translate, generate OpenMensa & enums, and write to PATH",
+    )
 
     output_group: argparse._MutuallyExclusiveGroup = parser.add_mutually_exclusive_group()
     output_group.add_argument(
@@ -49,4 +54,18 @@ def parse_cli_args():
         action="store_true",
         help='only for jsonify: creates a "combined.json" file containing all dishes for the canteen specified',
     )
-    return parser.parse_args()
+    parser.add_argument(
+        "--cache-file",
+        metavar="PATH",
+        help="only for --build: path to an existing translations.json cache file",
+    )
+    parser.add_argument(
+        "--no-translate",
+        action="store_true",
+        help="only for --build: skip English translation",
+    )
+
+    args = parser.parse_args(argv)
+    if args.combine and args.jsonify is None:
+        parser.error("--combine can only be used together with --jsonify")
+    return args

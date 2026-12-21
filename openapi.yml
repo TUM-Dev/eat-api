@@ -1,16 +1,16 @@
 openapi: 3.0.1
 info:
   title: eat-api
-  version: '2.1'
+  version: '3.0'
   description: Simple static API for some (student) food places in Munich.
 servers:
   - url: https://tum-dev.github.io/eat-api/{language}
     variables:
       language:
-        description: For localization the base path may have to be extended by the language.
-        default: ''
+        description: Language prefix for localized menu endpoints.
+        default: 'de/'
         enum:
-          - ''
+          - 'de/'
           - 'en/'
 paths:
   /{canteen_id}/{year}/{week}.json:
@@ -22,7 +22,7 @@ paths:
           description: ID of the canteen
           required: true
           schema:
-            $ref: '#/components/schemas/Canteen/properties/canteen_id'
+            $ref: '#/components/schemas/Canteen/properties/id'
         - name: year
           in: path
           description: Year of the menu to get
@@ -49,7 +49,7 @@ paths:
           description: no menu found for specified options
       tags:
         - menu
-  /{canteen_id}/combined/combined.json:
+  /{canteen_id}/combined.json:
     get:
       summary: To get all menus for one specific canteen
       parameters:
@@ -58,7 +58,7 @@ paths:
           description: ID of the canteen
           required: true
           schema:
-            $ref: '#/components/schemas/Canteen/properties/canteen_id'
+            $ref: '#/components/schemas/Canteen/properties/id'
       responses:
         '200':
           description: successful operation
@@ -85,40 +85,6 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/CanteenMenu'
-      tags:
-        - menu
-  /all_ref.json:
-    get:
-      deprecated: true
-      summary: To get all menus that are not older than one day for all canteens
-      description:
-        Here dish_type is also normalized. All tailing digits and spaces get
-        removed from dish_type. For example Tagesgericht 1 -> Tagesgericht and
-        Aktionsessen 6 -> Aktionsessen. Also ignores all menus older than one
-        day. This results in this file being usually half the size of the
-        all.json file.
-        This is currently deprecated, and only supported in the german language.
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    canteen_id:
-                      $ref: '#/components/schemas/Canteen/properties/canteen_id'
-                    dishes:
-                      type: array
-                      items:
-                        allOf:
-                          - $ref: '#/components/schemas/Dish'
-                          - properties:
-                              date:
-                                type: string
-                                format: date
       tags:
         - menu
   /enums/canteens.json:
@@ -169,22 +135,19 @@ components:
       type: object
       description: Information about a canteen
       properties:
-        enum_name:
+        id:
           type: string
-          description: Internal identifier for a canteen
-          example: MENSA_GARCHING
+          description: Identifier for the canteen, as used in API paths.
+          example: mensa-garching
         name:
           type: string
           description: Readable name for a canteen
           example: Mensa Garching
         location:
           $ref: '#/components/schemas/Location'
-        canteen_id:
-          type: string
-          description: Identifier for the canteen, as it has to be used for accessing data.
-          example: mensa-garching
         queue_status:
           type: string
+          nullable: true
           description:
             URL to another API, where data about the queue length of the canteen
             can be accessed. Is null, when not available.
@@ -193,7 +156,7 @@ components:
           $ref: '#/components/schemas/OpenHoursWeek'
     OpenHoursWeek:
       type: object
-      description: Specifies the opening hours for a whole working week (mon-fri)
+      description: Specifies the opening hours for a full week (mon-sun)
       properties:
         mon:
           $ref: '#/components/schemas/OpenHoursDay'
@@ -204,6 +167,10 @@ components:
         thu:
           $ref: '#/components/schemas/OpenHoursDay'
         fri:
+          $ref: '#/components/schemas/OpenHoursDay'
+        sat:
+          $ref: '#/components/schemas/OpenHoursDay'
+        sun:
           $ref: '#/components/schemas/OpenHoursDay'
     OpenHoursDay:
       type: object
@@ -235,7 +202,7 @@ components:
       type: object
       description: A language, that is supported by the API
       properties:
-        name:
+        id:
           type: string
           description: Identifier of the language
           example: EN
@@ -243,28 +210,28 @@ components:
           type: string
           description:
             Additional base path that is appended to the base url, in order to
-            access data for this language. Due to backwards compatibility resons the base_url for german is an empty string.
+            access data for this language.
           example: 'en/'
-        label:
+        name:
           type: string
           description: Readable name of the language in the given language
           example: English
         flag:
           type: string
           description: Emoji flag symbol for the language
-          example: 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+          example: 🇬🇧
     Label:
       type: object
       description: Allergene and ingredient information
       properties:
-        enum_name:
+        id:
           type: string
           example: VEGETARIAN
         text:
           type: object
           description:
             Key-value object containing readable labels. The language is given
-            in the key, and is referred to to the name from the language.
+            in the key, and is referred to by the id from Language.
           additionalProperties:
             type: string
           example:
@@ -273,16 +240,16 @@ components:
         abbreviation:
           type: string
           description: Emoji symbol or short form of a label
-          example: 🌽
+          example: 🥕
     CanteenMenu:
       type: object
       description: All dishes for a specific canteen
       properties:
         version:
           type: string
-          example: '2.1'
+          example: '3.0'
         canteen_id:
-          $ref: '#/components/schemas/Canteen/properties/canteen_id'
+          $ref: '#/components/schemas/Canteen/properties/id'
         weeks:
           type: array
           items:
@@ -326,7 +293,7 @@ components:
         labels:
           type: array
           items:
-            $ref: '#/components/schemas/Label/properties/enum_name'
+            $ref: '#/components/schemas/Label/properties/id'
         dish_type:
           type: string
           example: Pasta
@@ -348,16 +315,19 @@ components:
     Price:
       type: object
       properties:
-        base_price:
-          type: number
-          description: Base price of a dish
+        base_price_in_cents:
+          type: integer
+          nullable: true
+          description: Base price of a dish in cents
           example: 0
-        price_per_unit:
-          type: number
-          description: Price per unit as given
-          example: 0.75
+        price_per_unit_in_cents:
+          type: integer
+          nullable: true
+          description: Price per unit in cents as given
+          example: 75
         unit:
           type: string
+          nullable: true
           description: The unit used for calculating the price
           example: 100g
 tags:

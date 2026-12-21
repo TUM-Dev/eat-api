@@ -1,18 +1,19 @@
-FROM python:3.15.3
+FROM python:3.14-slim
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends \
-    tree \
     poppler-utils \
-  && apt-get autoclean \
-  && apt-get --purge --yes autoremove \
-  && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+  && apt-get clean \
+  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /usr/src/app
 
 COPY pyproject.toml uv.lock ./
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+COPY src ./src
+RUN uv sync --locked --all-extras --dev
 
 COPY . .
 
-CMD ["uv run pytest"]
+CMD ["uv", "run", "pytest"]

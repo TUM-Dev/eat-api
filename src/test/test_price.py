@@ -7,8 +7,7 @@ from pyopenmensa.feed import LazyBuilder
 
 import openmensa
 from entities import Canteen, Dish, Price, Prices
-from menu_parser import FMIBistroMenuParser, StudentenwerkMenuParser
-from utils import file_util
+from menu_parser import StudentenwerkMenuParser
 
 
 class TestPricePrecision:
@@ -76,24 +75,6 @@ class TestPricePrecision:
         cents = Price.parse_cents(price_str)
         assert cents == expected_cents
         assert Price.from_cents(cents).base_price == expected_cents / 100
-
-    def test_fmi_bistro_guest_surcharge_has_no_float_artifact(self) -> None:
-        text = file_util.load_txt("src/test/assets/fmi/for-generation/calendar_week_2023_21.txt")
-        # 4.6 + 0.8 == 5.3999999999999995 in IEEE 754 binary floating point
-        modified_text = text.replace("6,50 €", "4,60 €", 1)
-        menus = FMIBistroMenuParser().get_menus(modified_text, 2023, 21)
-
-        monday_dishes = menus[date(2023, 5, 22)].dishes
-        matching = [dish for dish in monday_dishes if dish.prices.students == Price(4.6)]
-        assert len(matching) == 1
-
-        dish_prices = matching[0].prices
-        assert dish_prices.students == Price(4.6)
-        assert dish_prices.staff == Price(4.6)
-        assert dish_prices.guests == Price(5.4)
-        serialized = json.dumps(dish_prices.to_json_obj())
-        assert "5.3999999999999995" not in serialized
-        assert '"base_price": 5.4' in serialized
 
     def test_openmensa_handles_normalized_price(self) -> None:
         canteen = LazyBuilder()

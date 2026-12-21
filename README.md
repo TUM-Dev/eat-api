@@ -31,9 +31,6 @@ Simple static JSON API for the canteens of the [Studierendenwerk München Oberba
 | StuCafé Weihenstephan-Maximus  | `stucafe-weihenstephan-maximus` | [Maximus-von-Imhof-Forum 5, 85354 Freising](https://www.google.com/maps/place/Maximus-von-Imhof-Forum+5,+85354+Freising)   |
 | StuCafé Boltzmannstraße        | `stucafe-boltzmannstr`         | [Boltzmannstraße 15, Garching](https://www.google.com/maps?q=Boltzmannstraße+15,+Garching)                                  |
 | StuCafé in der Mensa Garching  | `stucafe-garching`             | [Boltzmannstraße 19, Garching](https://www.google.com/maps?q=Boltzmannstraße+19,+Garching)                                  |
-| StuCafé Karlstraße             | `stucafe-karlstr`              | [Karlstraße 6, München](https://www.google.com/maps?q=Karlstraße+6,+München)                                                |
-| StuCafé Pasing                 | `stucafe-pasing`               | [Am Stadtpark 20, München](https://www.google.com/maps?q=Am%20Stadtpark+20,+München)                                        |
-| FMI Bistro Garching            | `fmi-bistro`                   | [Boltzmannstraße 3, Garching](https://www.google.com/maps?q=Boltzmannstraße+3,+Garching)                                    |
 | Mensa Bildungscampus Heilbronn | `mensa-bildungscampus-heilbronn` | [Bildungscampus 8, Heilbronn](https://maps.app.goo.gl/Jq2p9fKkjTMPrvd39)                                                  |
 
 ### 🔗 Menu Sources
@@ -47,11 +44,6 @@ The [LMU backend](https://github.com/lmu-devs/lmu_app_backend/tree/staging/data_
 Studierendenwerk HTML source and a related parser. Its updated Adalbertstraße and Akademie IDs were useful references;
 the IDs above were checked against the provider on 2026-11-04. Our parser reads each dish's attributes together
 and scopes queries to each day, avoiding dropped dishes or shifted allergen labels when attributes are missing.
-
-For FMI Bistro, published weekly PDF links on the [operator's website](https://www.wilhelm-gastronomie.de/Uni-Gastronomie/)
-take precedence over the legacy PDF URL pattern. As of 2026-11-04, the operator links no weekly PDF and the legacy
-URLs return HTTP 404; OpenMensa canteen 773 also lists no available days. Fetching reports unavailable weeks explicitly.
-Current FMI menus depend on the operator publishing a usable source again.
 
 ## 🏷️ Labels & Allergens
 
@@ -146,7 +138,6 @@ If no path is specified, files are written to `./dist/enums`.
 - 🍴 **[menu.tum.sexy](https://menu.tum.sexy)** — Full-featured web frontend for TUM canteens
 - 📱 **TUM-Campus-App** ([GitHub](https://github.com/TUM-Dev/campus_flutter))
 - 🍱 **[Mensaplan](https://mensa.gabriels.cloud/)** ([GitHub](https://github.com/Friendly-Banana/mensaplan))
-- 🍽️ **OpenMensa** parser ([openmensa.org](https://openmensa.org) / [GitHub](https://github.com/openmensa/openmensa)) — [Wilhelm Gastronomie im FMI Gebäude der TUM Garching](https://openmensa.org/c/773)
 - 🐘 **`FMeat.php` SDK** ([GitHub](https://github.com/jpbernius/fmeat.php))
 - 💬 **Telegram bot** for [t.me/lunchgfz](https://t.me/lunchgfz) ([GitLab](https://gitlab.com/raabf/lunchgfz-telegram))
 

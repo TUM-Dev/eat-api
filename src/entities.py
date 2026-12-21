@@ -382,34 +382,6 @@ class Canteen(ApiRepresentable, Enum):
         None,
         OpenHours(("09:00", "16:00"), ("09:00", "16:00"), ("09:00", "16:00"), ("09:00", "16:00"), ("09:00", "15:00")),
     )
-    STUCAFE_KARLSTR = (
-        "StuCafé Karlstraße",
-        Location("Karlstraße 6, München", 48.142759, 11.568432),
-        532,
-        None,
-        OpenHours(("08:15", "15:00"), ("08:15", "15:00"), ("08:15", "15:00"), ("08:15", "15:00"), ("08:15", "15:00")),
-    )
-    STUCAFE_PASING = (
-        "StuCafé Pasing",
-        Location("Am Stadtpark 20, München", 48.141568, 11.451119),
-        534,
-        "https://api.redcube.dev/v1/capacity/STUCAFE_PASING",
-        OpenHours(("07:45", "16:15"), ("07:45", "16:15"), ("07:45", "16:00"), ("07:45", "16:00"), ("07:45", "14:30")),
-    )
-    FMI_BISTRO = (
-        "FMI Bistro Garching",
-        Location("Boltzmannstraße 3, 85748 Garching", 48.262408, 11.668028),
-        None,
-        None,
-        OpenHours(("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00"), ("11:00", "14:00")),
-    )
-    MEDIZINER_MENSA = (
-        "Mediziner Mensa",
-        Location("Ismaninger Straße 22, 81675 München", 48.136569, 11.5993226),
-        None,
-        None,
-        OpenHours(("08:00", "15:30"), ("08:00", "15:30"), ("08:00", "15:30"), ("08:00", "15:30"), ("08:00", "15:30")),
-    )
     MENSA_STRAUBING = (
         "Mensa Straubing",
         Location("Schulgasse 22, 94315 Straubing", 48.8845587, 12.5829364),

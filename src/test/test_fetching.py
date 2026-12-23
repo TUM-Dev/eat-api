@@ -10,7 +10,7 @@ from lxml import html
 
 from entities import Canteen, Label
 from main import get_menu_parsing_strategy
-from menu_parser import FMIBistroMenuParser, ParsingError, StudentenwerkMenuParser
+from menu_parser import StudentenwerkMenuParser
 
 ASSETS = Path(__file__).parent / "assets" / "studentenwerk" / "current"
 CANTEENS = [
@@ -144,84 +144,3 @@ def test_empty_studentenwerk_page_is_reported():
         pytest.warns(UserWarning, match="No daily menus found"),
     ):
         assert not StudentenwerkMenuParser().parse(Canteen.MENSA_PASING)
-
-
-def test_published_fmi_pdf_links_preserve_paths_and_queries():
-    tree = html.fromstring(
-        """<div>
-        <a href="/.cm4all/uproc.php/0/Speiseplan_Garching_KW01_2027.pdf?_=123&amp;cdp=a">Next week</a>
-        <a href="https://www.wilhelm-gastronomie.de/menus/Speiseplan_Garching_KW53_2026.pdf">This week</a>
-        <a href="/Speiseplan_Grosshadern_KW53_2026.pdf">Other restaurant</a>
-        <a href="/Speiseplan_Garching_KW54_2026.pdf">Invalid week</a>
-        </div>""",
-    )
-    assert FMIBistroMenuParser.get_pdf_links(tree, FMIBistroMenuParser.menu_page_url) == {
-        (
-            2027,
-            1,
-        ): "https://www.wilhelm-gastronomie.de/.cm4all/uproc.php/0/Speiseplan_Garching_KW01_2027.pdf?_=123&cdp=a",
-        (2026, 53): "https://www.wilhelm-gastronomie.de/menus/Speiseplan_Garching_KW53_2026.pdf",
-    }
-
-
-def test_fmi_uses_published_links_across_iso_year_boundary():
-    parser = FMIBistroMenuParser()
-    page = response(
-        b'<a href="/new/Speiseplan_Garching_KW53_2026.pdf?download=1">Menu</a>'
-        b'<a href="/new/Speiseplan_Garching_KW01_2027.pdf">Menu</a>',
-        parser.menu_page_url,
-    )
-    parsed = [{datetime.date(2026, 12, 28): Mock()}, {datetime.date(2027, 1, 4): Mock()}]
-
-    def convert_pdf(args):
-        # Check that the temporary PDF was flushed before invoking the converter.
-        assert Path(args[2]).read_bytes() == b"%PDF-test"
-        Path(args[3]).write_text("menu text", encoding="utf-8")
-        return 0
-
-    today = datetime.date(2026, 12, 28)
-    with patch("menu_parser.datetime.date") as date_class:
-        date_class.today.return_value = today
-        with (
-            patch(
-                "menu_parser.requests.get", side_effect=[page, response(b"%PDF-test"), response(b"%PDF-test")]
-            ) as get,
-            patch("menu_parser.call", side_effect=convert_pdf),
-            patch.object(parser, "get_menus", side_effect=parsed) as parse,
-        ):
-            menus = parser.parse(Canteen.FMI_BISTRO)
-    assert len(menus) == 2
-    assert [call.args[0] for call in get.call_args_list] == [
-        parser.menu_page_url,
-        "https://www.wilhelm-gastronomie.de/new/Speiseplan_Garching_KW53_2026.pdf?download=1",
-        "https://www.wilhelm-gastronomie.de/new/Speiseplan_Garching_KW01_2027.pdf",
-    ]
-    assert [call.args[1:] for call in parse.call_args_list] == [(2026, 53), (2027, 1)]
-
-
-def test_missing_fmi_source_is_reported_without_inventing_menus():
-    parser = FMIBistroMenuParser()
-    with (
-        patch(
-            "menu_parser.requests.get",
-            side_effect=[response(b"<html/>"), requests.HTTPError("404"), requests.Timeout()],
-        ),
-        pytest.warns(UserWarning, match="FMI menu unavailable") as warnings,
-    ):
-        assert not parser.parse(Canteen.FMI_BISTRO)
-    assert len(warnings) == 2
-
-
-@pytest.mark.parametrize("conversion_result", [1, 0])
-def test_fmi_invalid_pdf_or_conversion_is_reported(conversion_result):
-    parser = FMIBistroMenuParser()
-    with (
-        patch(
-            "menu_parser.requests.get", side_effect=[response(b"<html/>"), response(b"%PDF-test"), response(b"HTML")]
-        ),
-        patch("menu_parser.call", return_value=conversion_result),
-        patch.object(parser, "get_menus", side_effect=ParsingError("Unexpected layout")),
-        pytest.warns(UserWarning, match="FMI menu unavailable") as warnings,
-    ):
-        assert not parser.parse(Canteen.FMI_BISTRO)
-    assert len(warnings) == 2

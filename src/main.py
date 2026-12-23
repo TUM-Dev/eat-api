@@ -21,8 +21,6 @@ Should be incremented as soon as the JSON output format changed in any way, shap
 def get_menu_parsing_strategy(canteen: Canteen) -> Optional[menu_parser.MenuParser]:
     parsers = {
         menu_parser.StudentenwerkMenuParser,
-        menu_parser.FMIBistroMenuParser,
-        menu_parser.MedizinerMensaMenuParser,
         menu_parser.StraubingMensaMenuParser,
         menu_parser.MensaBildungscampusHeilbronnParser,
     }

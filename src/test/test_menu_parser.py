@@ -12,8 +12,6 @@ from syrupy.extensions.json import JSONSnapshotExtension
 from src import main
 from src.entities import Canteen, Menu, Week
 from src.menu_parser import (
-    FMIBistroMenuParser,
-    MedizinerMensaMenuParser,
     MenuParser,
     StraubingMensaMenuParser,
     StudentenwerkMenuParser,
@@ -119,53 +117,6 @@ class TestStudentenwerkMenuParser:
         for calendar_week in calendar_weeks:
             generated_week = json_util.order_json_objects(weeks[2024, calendar_week].to_json_obj())
             assert generated_week == snapshot_json
-
-
-class TestFMIBistroParser:
-    bistro_parser = FMIBistroMenuParser()
-
-    def test_fmi_bistro(self, snapshot_json):
-        for_generation_path = "src/test/assets/fmi/for-generation/calendar_week_2023_{calendar_week}.txt"
-        menus = {}
-        for calendar_week in range(21, 23):
-            text = file_util.load_txt(for_generation_path.format(calendar_week=calendar_week))
-            menus.update(self.bistro_parser.get_menus(text, 2023, calendar_week))
-        weeks = Week.to_weeks(menus)
-
-        # create temp dir for testing
-        with tempfile.TemporaryDirectory() as temp_dir:
-            # store output in the tempdir
-            main.jsonify(weeks, temp_dir, Canteen.FMI_BISTRO, True)
-            generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined", "combined.json"))
-            assert generated == snapshot_json
-
-
-class TestMedizinerMensaParser:
-    mediziner_mensa_parser = MedizinerMensaMenuParser()
-
-    def test_mediziner_mensa(self, snapshot_json):
-        # parse the menu
-        for calendar_week in [44, 47]:
-            for_generation = file_util.load_txt(
-                f"src/test/assets/mediziner-mensa/for-generation/week_2018_{calendar_week}.txt",
-            )
-            menus = self.mediziner_mensa_parser.get_menus(
-                for_generation,
-                2018,
-                calendar_week,
-            )
-            assert menus is not None
-            if not menus:
-                return
-            weeks = Week.to_weeks(menus)
-
-            # create temp dir for testing
-            with tempfile.TemporaryDirectory() as temp_dir:
-                # store output in the tempdir
-                main.jsonify(weeks, temp_dir, Canteen.MEDIZINER_MENSA, True)
-                # open the generated file
-                generated = file_util.load_ordered_json(os.path.join(temp_dir, "combined", "combined.json"))
-                assert generated == snapshot_json
 
 
 class TestStraubingMensaMenuParser:

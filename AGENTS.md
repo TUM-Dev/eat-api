@@ -13,11 +13,11 @@ There are **two distinct branches**:
 ## Repository Layout
 
 - `src/entities.py` — Domain models (`Canteen`, `Location`, `OpenHours`, `Price`, `Prices`, `Label`, `Language`, `Dish`, `Menu`, `Week`).
-- `src/menu_parser.py` — Parser implementations (`StudentenwerkMenuParser`, `FMIBistroMenuParser`, `MedizinerMensaMenuParser`, `StraubingMensaMenuParser`, `MensaBildungscampusHeilbronnParser`).
+- `src/menu_parser.py` — Parser implementations (`StudentenwerkMenuParser`, `StraubingMensaMenuParser`, `MensaBildungscampusHeilbronnParser`).
 - `src/main.py` — CLI entry point, parser dispatch, JSON serialization (`JSON_VERSION = "2.1"`).
 - `src/cli.py` — CLI argument parser.
 - `src/translate.py` — DeepL batch translation (`DE` → `EN-US`) with JSON cache (`en/translations.json`).
-- `src/openmensa.py` — OpenMensa XML feed generator (used for `fmi-bistro`).
+- `src/openmensa.py` — OpenMensa XML feed generator.
 - `src/enum_json_creator.py` — Exports `enums/canteens.json`, `enums/labels.json`, `enums/languages.json`.
 - `scripts/parse.sh` — Full publish pipeline (parallel canteen parsing, `combine.py`, `translate.py`, `reformat.py`, OpenMensa, enum JSONs).
 - `scripts/combine.py` / `scripts/reformat.py` — Generates `all.json` and deprecated German-only `all_ref.json`.

@@ -40,7 +40,7 @@ uv run src/translate.py "$OUT_DIR" "$OUT_DIR/en" EN-US
 # and reorganize them in a more efficient format:
 uv run scripts/reformat.py
 
-openmensa_list=("fmi-bistro" )
+openmensa_list=()
 
 for CANTEEN in "${openmensa_list[@]}"; do
     echo "Parsing openmensa menus for: " "$CANTEEN"

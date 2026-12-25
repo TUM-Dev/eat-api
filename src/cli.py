@@ -33,7 +33,10 @@ def parse_cli_args():
     output_group.add_argument(
         "-j",
         "--jsonify",
-        help="directory for JSON output",
+        help=(
+            "directory for JSON output "
+            "(merges earlier days in-place with pre-existing weekly files unless --existing-dir is set)"
+        ),
         metavar="PATH",
     )
     output_group.add_argument(
@@ -48,5 +51,13 @@ def parse_cli_args():
         "--combine",
         action="store_true",
         help='only for jsonify: creates a "combined.json" file containing all dishes for the canteen specified',
+    )
+    parser.add_argument(
+        "--existing-dir",
+        metavar="PATH",
+        help=(
+            "only for jsonify: directory with previously generated weekly JSON files to merge earlier days from "
+            "(defaults to the --jsonify output directory)"
+        ),
     )
     return parser.parse_args()

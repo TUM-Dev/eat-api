@@ -27,13 +27,27 @@ jobs:
                   sudo apt install -y tree poppler-utils libxml2-dev libxslt1-dev
                   uv sync --locked --all-extras --dev
 
-            - name: Fetch translation cache
+            - name: Determine needed cache
+              id: cache-patterns
+              run: |
+                  # cache translations to not get ratelimited
+                  # Canteens drop past days mid-week, e.g. on Friday we would delete Mon-Thu
+                  # To not fetch the entire repo, but also don't duplicate the Python logic
+                  # we get all weeks from now -1 to +4
+                  {
+                      echo "patterns<<EOF"
+                      echo "en/translations.json"
+                      for w in -1 0 1 2 3 4; do date -d "$w week" '+*/%G/%V.json'; done
+                      echo "EOF"
+                  } >> "$GITHUB_OUTPUT"
+
+            - name: Fetch cache from gh-pages
               uses: actions/checkout@v7
               with:
-                ref: gh-pages
-                path: cache
-                sparse-checkout: en/translations.json
-                sparse-checkout-cone-mode: false
+                  ref: gh-pages
+                  path: cache
+                  sparse-checkout: ${{ steps.cache-patterns.outputs.patterns }}
+                  sparse-checkout-cone-mode: false
 
             - name: Parse
               run: ./scripts/parse.sh

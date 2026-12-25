@@ -17,7 +17,11 @@ fi
 
 parse(){
     echo "Parsing menus for $1..."
-    if uv run src/main.py -p "$1" -j "$OUT_DIR/$1" -c; then
+    local extra_args=()
+    if [ -d "cache/$1" ]; then
+        extra_args+=(--existing-dir "cache/$1")
+    fi
+    if uv run src/main.py -p "$1" -j "$OUT_DIR/$1" -c "${extra_args[@]}"; then
         echo "Parsing menus for $1 done."
     else
         echo "Skipping unavailable menu for $1" >&2
